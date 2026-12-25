@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "source_commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+  "source_commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
   "device": "cpu",
-  "torch": "2.6.0+cpu",
+  "torch": "2.6.0+cu124",
   "seed": 42,
   "steps": 80,
   "learning_rate": 0.003,
@@ -94,10 +94,10 @@
     "../model_out": "transformers"
   },
   "corpus_sha256": "cc033befe5d600256f593063a0ae505ef4513991aaa9d596a311fdf5bda09cfe",
-  "script_sha256": "6e8ebbc37b006fb9de1ae9a760c08dad28ede9411d9316f53c2cc29b386bed36",
+  "script_sha256": "7f6a6d9337178fbe5b175e4f22bd94f35cb77b44d44b302d5987d338cfd75753",
   "files": {
     "dataset/lm_dataset.py": "7e6eb82f760d2e7db3cfbc60a74bed9a179b7d8667fd8b49e4a3c010391707ab",
-    "model/model_minimind.py": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
-    "eval_llm.py": "af0f0c72b9e06ceb9662a5ad4fb320efb73116eb8c2ca33fdad8b40208e15b82"
+    "model/model_minimind.py": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "eval_llm.py": "4d3f962f4ca86b4f3bf4dcfcc437d7ced88b928ba9402960b54e8c98a472bceb"
   }
 }

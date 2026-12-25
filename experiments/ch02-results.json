@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "source_commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
-  "torch": "2.6.0+cpu",
+  "source_commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
+  "torch": "2.6.0+cu124",
   "files": {
     "model/tokenizer.json": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
     "model/tokenizer_config.json": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110",
@@ -106,5 +106,5 @@
     354
   ],
   "toy_roundtrip": "你好 hello",
-  "script_sha256": "f7324d5beb0ac725299ac3fef4ce27c5b5debd0e6c77cfe23dd635ed5f8d8089"
+  "script_sha256": "c9d1a6244b05112515e71a84bdd4054c33b3692365b4b7f830f4eb62cf0ba259"
 }

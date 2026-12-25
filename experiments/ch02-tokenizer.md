@@ -44,3 +44,11 @@
 
 隔离小词表目标 384，实际 364 项，往返 ID `[350, 354]`。未修改上游，不对其编码质量作优劣判断。
 
+## 2026-12-25 按当前基线重验
+
+日期：2026-12-25。minimind commit `6c774d858ac7069e89c45c9968420438df8d0bb8`，工作区干净。
+命令：项目根目录运行 `.venv/bin/python experiments/ch02_tokenizer.py`。
+环境：Python 3.12，torch 2.6.0，设备 CPU。
+结构化输出见 [ch02-results.json](ch02-results.json)。
+
+未修改上游；未执行 GPU 训练或默认发布权重评测。

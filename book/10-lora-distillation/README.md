@@ -6,11 +6,12 @@ audience: advanced
 prerequisites: [ch03, ch06, ch08]
 sources:
   - repository: jingyaogong/minimind
-    commit: 233d00fa068ec2b8c0d4f07b703934d6391a5a73
+    commit: 6c774d858ac7069e89c45c9968420438df8d0bb8
     dirty: false
-verified_at: 2026-10-30
+verified_at: 2026-12-25
 validation: {static: passed, cpu: passed, gpu: not_required}
 validation_records:
+  - meta/upstream-impact-2026-12-25.md
   - meta/upstream-impact-2026-10-28.md
   - meta/upstream-impact-2026-10-18.md
   - meta/source-audit-2026-10-08.md
@@ -41,21 +42,20 @@ LoRA 和知识蒸馏分别回答这两个问题。本章把它们放在一起比
 LoRA 准备 $A\in\mathbb R^{r\times d_{\mathrm{in}}}$ 和 $B\in\mathbb R^{d_{\mathrm{out}}\times r}$，
 用乘积 BA 表示增量。r 通常比输入输出维度小，增量矩阵的秩不超过 r。
 
-当前实现的行向量计算是：
+当前实现先算低秩增量，再乘缩放系数 $s=\alpha/r$。默认 `--lora_alpha` 为空，此时 $\alpha=r$，所以 $s=1$：
 
 $$
 \begin{aligned}
-&y=xW^{\mathsf T}+xA^{\mathsf T}B^{\mathsf T}\\
-&W_{\mathrm{eff}}=W+BA.
+&s=\alpha/r,\qquad
+y=xW^{\mathsf T}+s\,xA^{\mathsf T}B^{\mathsf T}\\
+&W_{\mathrm{eff}}=W+s\,BA.
 \end{aligned}
 $$
 
+默认配置下公式看起来像没有缩放，但源码里仍有这个乘法。把 alpha 改成 8、rank 改成 4，增量会放大一倍。
 它可以类比在原功能旁边增加一个小的修订通路，但这个通路在训练时仍参与前向和反向。
-新增参数量为 $r(d_{\mathrm{in}}+d_{\mathrm{out}})$。例如方阵维度 32、r=4，新增 256 个数，
+新增参数量为 $r(d_{\mathrm{in}}+d_{\mathrm{out}})$，另有一个不参与训练的 `scaling` 缓冲。例如方阵维度 32、r=4，新增 256 个数，
 而直接训练一张 32×32 矩阵有 1024 个数。这只比较该层可训练参数，不代表整个运行显存同比缩小。
-
-通用 LoRA 资料可能在 BA 前加入 `alpha/r` 等缩放。本地 `LoRA.forward` 直接返回 `B(A(x))`，
-没有显式该缩放，不能把通用公式里的参数写进当前源码。
 
 ```mermaid
 flowchart TD
@@ -70,7 +70,7 @@ flowchart TD
 冻结 W 只是不更新它，并不跳过原 Linear 的计算，也不阻止梯度通过它传到更早的可训练位置。
 
 源码锚点：MiniMind 的
-[model/model_lora.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/model/model_lora.py)
+[model/model_lora.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/model/model_lora.py)
 中 `LoRA`、`apply_lora`、`save_lora` 和 `merge_lora`。
 
 ## 10.2 初始不改变输出，不表示两个矩阵都立即得到非零梯度
@@ -100,8 +100,9 @@ B 的梯度非零。更新 B 后再次反向，A 也出现非零梯度。
 这是 Python 闭包里的重要细节：循环结束后每层仍需调用自己的通路，而不是全部引用最后一次循环的对象。
 
 训练器的冻结与优化器设置位于
-[trainer/train_lora.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/trainer/train_lora.py)。
-它调用 `apply_lora(model, rank=args.lora_rank)`（`--lora_rank` 默认 16，需与后续 `eval_llm` / API 加载一致），随后按参数名称里的 lora 标记设置 requires_grad，并只把这些参数交给 AdamW。
+[trainer/train_lora.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/trainer/train_lora.py)。
+它调用 `apply_lora(model, rank=args.lora_rank, lora_alpha=args.lora_alpha)`（`--lora_rank` 默认 16，`--lora_alpha` 默认空即等于 rank），随后按参数名称里的 lora 标记设置 requires_grad，并只把这些参数交给 AdamW。
+`eval_llm` / API 加载时目前只传 rank；适配器文件会保存 `scaling`，`load_lora` 用 `strict=False` 兼容旧文件里缺少该缓冲的情况。rank 仍必须一致。
 仅调用注入函数，并不自动完成该训练器的冻结步骤。
 
 ## 10.4 合并是代数等价，导出还涉及浮点精度
@@ -109,9 +110,9 @@ B 的梯度非零。更新 B 后再次反向，A 也出现非零梯度。
 在线性分支满足前述结构时，BA 可以加回 W，推理不必保留两次小矩阵乘法。
 这说明计算具有代数上的合并形式，不说明实际保存和加载一定逐位相同。
 
-当前 `save_lora` 保存适配器参数为 CPU FP16；`merge_lora` 加载适配器，
-把基础权重和增量转换到相应的导出精度后相加，输出不含 LoRA 子模块键的 state_dict。
-保存与加载过程的舍入都可能影响结果。
+`save_lora` 把适配器权重存成 CPU FP16，把 `scaling` 存成 FP32。
+`merge_lora` 先把基础权重和 $s\cdot BA$ 都放到 FP32 相加，最后再转回 FP16。
+这减少了“先各自舍入再相加”的误差，但导出文件仍是 FP16，不能称为逐位无损。
 `merge_lora` 要求传入已注入 LoRA 的模型；它加载适配器后另存合并的 state_dict，
 并没有在当前模型里拆掉适配器或把基础参数就地替换成合并权重。验证时需另建无 LoRA 分支的模型加载导出文件。
 
@@ -125,11 +126,10 @@ B 的梯度非零。更新 B 后再次反向，A 也出现非零梯度。
 
 不同 dtype 的适配器和基础模型也需要核对。设备相同不代表精度相同，
 源码的 `.to(model.device)` 不能自动代替所有混合精度兼容性检查。
-新基线的 LoRA 和蒸馏训练循环均在 `step == iters` 时于循环内提交尾部剩余梯度，再保存；
+LoRA 和蒸馏训练循环均在 `step == iters` 时于循环内提交尾部剩余梯度，再保存；
 不再在循环外 flush。loss 仍除以配置的累积步数，组内周期保存仍不携带未提交梯度，详见第 07 章。
-推理入口 `eval_llm.init_model` 的适配器文件名加入 `moe_suffix`：`{lora_weight}_{hidden_size}{moe_suffix}.pth`。
-API 服务入口也去掉原有额外 `lora/` 子目录并使用该后缀，部署时应分别检查运行目录。
-这些变化没有修改 `model_lora.py` 的注入、合并公式或蒸馏损失函数。
+推理入口用 `{lora_weight}_{hidden_size}{moe_suffix}.pth` 找适配器，路径由 `--save_dir` 拼接。
+部署时仍要分别检查训练保存目录和推理读取目录是否一致。
 
 ## 10.5 蒸馏：学习一整排候选之间的关系
 
@@ -174,7 +174,7 @@ flowchart TD
 ## 10.6 PyTorch 参数顺序与总损失
 
 真实 `distillation_loss` 在
-[trainer/train_distillation.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/trainer/train_distillation.py)。
+[trainer/train_distillation.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/trainer/train_distillation.py)。
 它把学生的 log_softmax 作为 `F.kl_div` 输入，把教师概率作为目标；
 不能因函数参数“学生在前”就误写为反方向 KL。
 
@@ -188,7 +188,9 @@ $$
 
 CLI 默认 alpha 为 0.5、温度为 1.5。它们是源码默认值，不是普遍最优参数。
 MoE 学生的辅助项在这段代码中先加到 CE 分支，再整体乘 alpha，因此权重不能在推导时丢掉。
-忽略目标的位置由 labels 的 shift 后 mask 决定；空有效集合同样需要显式处理。
+忽略目标的位置由 labels 的 shift 后 mask 决定。若这一批没有任何有效监督行，
+`distillation_loss` 在 `batchmean` 下返回与学生 logits 相连的 0，避免空张量求平均得到 NaN。
+这只保证数值有限，不表示空监督批次提供了学习信号。
 
 ## 10.7 形状对齐不等于词表语义对齐
 
@@ -209,13 +211,13 @@ LoRA 部分使用真实小模型、注入、冻结和合并函数；蒸馏部分
 核对手写 KL 方向、教师无梯度和列交换反例，不下载教师权重。
 完整结果在 `experiments/ch10-results.json`，这不构成真实任务微调或压缩效果的 benchmark。
 
-1. 本地 LoRA 是否包含显式 alpha/r？
+1. 本地 LoRA 的默认缩放是多少？把 `lora_alpha` 设为 `2r` 会怎样？
 2. 第一次反向 A.grad 为零、B.grad 非零，是否必然是错误？
 3. 注入 LoRA 是否自动等于已冻结基础参数？
 4. KL 函数里学生参数在前，能否据此判断散度方向？
 5. 两份词表宽度相同，是否足够进行 logits 蒸馏？
 
-参考解释：第一题没有显式 alpha/r，应读本地 forward 中实际相加的增量。第二题 B 初始为零，增量 BA 对 A 的导数带有 B，故首次 A 梯度可为零；B 的梯度仍可非零。第三题注入模块与冻结基础参数是两个操作，训练入口另行设置可训练状态。
+参考解释：第一题默认 `alpha=rank`，缩放为 1；`lora_alpha=2r` 时缩放为 2，前向增量和合并增量都会放大。第二题 B 初始为零，增量 BA 对 A 的导数带有 B，故首次 A 梯度可为零；B 的梯度仍可非零。第三题注入模块与冻结基础参数是两个操作，训练入口另行设置可训练状态。
 
 第四题 PyTorch KL 接口的第一个参数常是对数概率，第二个是目标概率；应展开目标乘对数比，确认这里是教师到学生方向。第五题相同列数只保证 shape 相容，若同一 ID 表示不同内容，就会把教师的某个词当成学生的另一个词来监督。
 

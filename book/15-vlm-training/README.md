@@ -8,9 +8,10 @@ sources:
   - repository: jingyaogong/minimind-v
     commit: 041d528e037a8a373c3c8aa7278a3ba3bd26b6dc
     dirty: false
-verified_at: 2026-10-30
+verified_at: 2026-12-25
 validation: {static: passed, cpu: passed, gpu: not_required}
 validation_records:
+  - meta/upstream-impact-2026-12-25.md
   - meta/upstream-impact-2026-10-28.md
   - meta/upstream-impact-2026-10-18.md
   - meta/source-audit-2026-10-08.md
@@ -155,7 +156,7 @@ resume 的 dtype 跟随实际模型状态，不保证所有环境都必为 FP32�
 
 切换训练阶段也要区分“拿前一阶段权重初始化”和“恢复完整优化器状态”。
 冻结范围、优化器参数组及训练日程改变后，不能无条件复用另一阶段的 resume。
-两个视觉训练器现在都在 `step == iters` 时于循环内尝试更新，再执行末批保存；循环外的剩余梯度 flush 已删除。
+两个视觉训练器都在 `step == iters` 时于循环内尝试更新，再执行末批保存；循环外没有剩余梯度 flush。
 尾组仍按配置累积步数缩放，并未按实际尾组长度重新平均。组内周期保存不含未提交梯度的问题仍见第 07 章。
 本次 V 库还同步了语言主干的 FP32 分数处理与 Top-1 直通梯度，分别见第 04、09 章；冻结策略及 checkpoint 字段未变。
 

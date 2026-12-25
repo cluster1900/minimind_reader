@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "source_commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+  "source_commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
   "device": "cpu",
-  "torch": "2.6.0+cpu",
+  "torch": "2.6.0+cu124",
   "seed": 42,
-  "source_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
-  "script_sha256": "f42a5255141610e54e71360d44637ed6e2550587e8b4ad748a64a7e4a00d8db2",
+  "source_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+  "script_sha256": "166f4aa04137319c999f35154bd1ba03c64f05ec27e0f516db1472741a017498",
   "toy_weights": [
     [
       1.0,
