@@ -27,3 +27,12 @@ stop 和新语音打断不发旧 PCM，done 标记正确，包装保持 no_grad�
 - 浏览器 done 处理：停止 2 个播放节点、列表清空、`asstPlay = false`、`nextT = 5`。
 
 未修改上游；未执行真实麦克风/扬声器、接收线程竞态或网络时延测试。
+
+## 2026-12-25 按当前基线重验
+
+日期：2026-12-25。minimind-o commit `b5d1bc11ece8de17404cbc034c3e09718d0fecdf`，工作区干净。
+命令：项目根目录运行 `.venv/bin/python experiments/ch20_realtime.py`。
+环境：Python 3.12，torch 2.6.0，设备 CPU。
+结构化输出见 [ch20-results.json](ch20-results.json)。
+
+未修改上游；未执行 GPU 训练或默认发布权重评测。

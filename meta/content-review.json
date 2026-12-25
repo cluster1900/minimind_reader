@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "reviewed_at": "2026-10-30T19:27:05.023551+08:00",
-  "record": "meta/content-review-2026-10-30.md",
+  "reviewed_at": "2026-12-25T03:04:21.944842+00:00",
+  "record": "meta/content-review-2026-12-25.md",
   "documents": [
     {
       "id": "reading-guide",
@@ -53,7 +53,7 @@
     {
       "id": "ch01",
       "path": "book/01-start-here/README.md",
-      "body_sha256": "7c5a8a152befa3832e0acaaf129c42b115cc14f193cc60b43090e1ecd4bac0f7",
+      "body_sha256": "99f5ea65ba29d0b401aadce46d7fc4324a5e5c2f3702b2f365082964295ed7e7",
       "items": [
         {
           "id": "ch01-diagram-001",
@@ -160,7 +160,7 @@
     {
       "id": "ch02",
       "path": "book/02-tokenizer/README.md",
-      "body_sha256": "b37d754cf48102c8735341d06b0aea3d4563b4f038181e96501e95ff7afa54fd",
+      "body_sha256": "443c4acb1b76f3b408012a176b42632a0bcd11e4ce3bdbfb0ee4404478613d3e",
       "items": [
         {
           "id": "ch02-diagram-001",
@@ -212,7 +212,7 @@
     {
       "id": "ch03",
       "path": "book/03-model-skeleton/README.md",
-      "body_sha256": "a81bdd216cc88550a7ec994d9879a7ef73018441cb13b4d85fea968eee83d9ed",
+      "body_sha256": "d36bc9246c2730830a4e4b05d08e1063793584c11f12bbaddac668cf9a954685",
       "items": [
         {
           "id": "ch03-math-001",
@@ -439,7 +439,7 @@
     {
       "id": "ch04",
       "path": "book/04-attention/README.md",
-      "body_sha256": "598856fc69cbf940128440b92c8427a94022e6ab822f1483226edfc2b0efa7a5",
+      "body_sha256": "e72050b52b55d0f2dd25878136a8a2c85bfafc26239bbf02630439b131714e86",
       "items": [
         {
           "id": "ch04-math-001",
@@ -636,7 +636,7 @@
     {
       "id": "ch05",
       "path": "book/05-rope-cache-generation/README.md",
-      "body_sha256": "a0acaa23ae0f4a59d142bfdb7bf5d1c6f0725990ca4f0939c5965bf97040ecf8",
+      "body_sha256": "7d504bf6afb10c6cf2d482415aa0939ee66bc087a8f6d074efee4ad3378b3349",
       "items": [
         {
           "id": "ch05-math-001",
@@ -691,7 +691,7 @@
         {
           "id": "ch05-math-010",
           "kind": "math",
-          "sha256": "b35b84314d0eaac7d57ee3b6f93ef4d4bf492407f45bbd9490f97184b4023fb2"
+          "sha256": "9791efde20303a0985801a828b4f544387423ad7259c6daec4c644aeefeee85a"
         },
         {
           "id": "ch05-math-011",
@@ -753,7 +753,7 @@
     {
       "id": "ch06",
       "path": "book/06-datasets/README.md",
-      "body_sha256": "595c4518bd90370f2204f9b931b78c361dea992ee338f325e5fc2892475e0b15",
+      "body_sha256": "9ad8000bb6df0a42ae0f46b6db0d713e8fa8b9306f8d73b751f17ca40d6dd870",
       "items": [
         {
           "id": "ch06-diagram-001",
@@ -810,7 +810,7 @@
     {
       "id": "ch07",
       "path": "book/07-pretraining/README.md",
-      "body_sha256": "f9a275ad697f00ac0ff33104d8a3ad724f41093634e02890ad4db032f7961606",
+      "body_sha256": "a4dc8f628a900f5b098383427887b6a4cbe9886e2d9650fc5ebd28cffdf542a7",
       "items": [
         {
           "id": "ch07-diagram-001",
@@ -881,13 +881,28 @@
           "id": "ch07-math-012",
           "kind": "math",
           "sha256": "6df8c9572997e8f2a6310dde0593b54d0829cd4fb20c69c2a64c45369ed8d6e3"
+        },
+        {
+          "id": "ch07-math-013",
+          "kind": "math",
+          "sha256": "e519e0fcd318e07b1a801990564dac7beb87d1fc0743f7b7dd411648250b939e"
+        },
+        {
+          "id": "ch07-math-014",
+          "kind": "math",
+          "sha256": "b3347878e84e46ad80489b670c7c5e460846b5956d8df25bb766ab69d249b26d"
+        },
+        {
+          "id": "ch07-math-015",
+          "kind": "math",
+          "sha256": "7e50646963a011a3dbbfe2af2fa792c7d3d095e5b4933d6c78590cadb72539f4"
         }
       ]
     },
     {
       "id": "ch08",
       "path": "book/08-sft-evaluation/README.md",
-      "body_sha256": "d75a1ebf357b5c0aca3a956e80d78ea1f1af56525fea43a41b12c8d2afc53427",
+      "body_sha256": "a50fc2c4258725f84381f6b8dff758e9902c9516b7bf4da5e6d55ef9d65b2e30",
       "items": [
         {
           "id": "ch08-diagram-001",
@@ -929,7 +944,7 @@
     {
       "id": "ch09",
       "path": "book/09-moe/README.md",
-      "body_sha256": "658c04217a4cfc0de20be6090aab50fb6b4ce484a86fc8945034d4ceb3e06aec",
+      "body_sha256": "cda814bee928d94c354e5d2b5b7775b2c1201a1fa76426a0eb02912bb5dad11c",
       "items": [
         {
           "id": "ch09-diagram-001",
@@ -1021,7 +1036,7 @@
     {
       "id": "ch10",
       "path": "book/10-lora-distillation/README.md",
-      "body_sha256": "ea8a8b5ac9b18e929f1ad7b47decede7b4e309f8773faf893fb8ec41ef1d35dd",
+      "body_sha256": "4354a2ffb8fbd150d37bf9d74f2b3b919d81ab649f92ddc6ca6d5a6893b227bd",
       "items": [
         {
           "id": "ch10-math-001",
@@ -1041,10 +1056,25 @@
         {
           "id": "ch10-math-004",
           "kind": "math",
-          "sha256": "0b16e5e83ba6c040419d9d4cd9d47d9bec4b14f6b22cf43867399e3175e6f4a4"
+          "sha256": "4bcfe532d152117dfacb505a220b0317be31e8f6233d8f3462565479cf115076"
         },
         {
           "id": "ch10-math-005",
+          "kind": "math",
+          "sha256": "b19602c54487079eda1d749a7599b326510d7b3f4238028d10c20ce2753493e8"
+        },
+        {
+          "id": "ch10-math-006",
+          "kind": "math",
+          "sha256": "d623c68df501d9d54d7877264369a8683213d56227428999f44f90fe4b921cd0"
+        },
+        {
+          "id": "ch10-math-007",
+          "kind": "math",
+          "sha256": "76e60c651c6b36b951ed861ccb3b608ed838150b0dfdb3a3b8431b0618c14893"
+        },
+        {
+          "id": "ch10-math-008",
           "kind": "math",
           "sha256": "279617e56b8980fbe1ad7615c1f2810d2f17b02ec77be21b19ba0bf879d72af8"
         },
@@ -1054,22 +1084,27 @@
           "sha256": "a4e537bb22fb45c33f232fdd465afa6cfb0c73378ccd5820263f701c1254979e"
         },
         {
-          "id": "ch10-math-006",
+          "id": "ch10-math-009",
+          "kind": "math",
+          "sha256": "543883d99e80ed28182ecb1402196c6d892c421d660bf85c9319f06386d17d36"
+        },
+        {
+          "id": "ch10-math-010",
           "kind": "math",
           "sha256": "21c49f8fb8651ba998e46014b38617920aeb6d1b7977861c2452c84738b51f91"
         },
         {
-          "id": "ch10-math-007",
+          "id": "ch10-math-011",
           "kind": "math",
           "sha256": "b35b84314d0eaac7d57ee3b6f93ef4d4bf492407f45bbd9490f97184b4023fb2"
         },
         {
-          "id": "ch10-math-008",
+          "id": "ch10-math-012",
           "kind": "math",
           "sha256": "a9c28dd14daf1250365730e4ea787c577bb54a654763b09b9b2c6c8292f1a339"
         },
         {
-          "id": "ch10-math-009",
+          "id": "ch10-math-013",
           "kind": "math",
           "sha256": "ef3bca4aadac1fc79c929ebfb33f7480c392204f94719f18ba7b973c99b6668c"
         },
@@ -1079,12 +1114,12 @@
           "sha256": "9b8f0ca2ace152f9af73f33c78e6b5104eab7a3a5f0f2ee36a380b65ab9d07da"
         },
         {
-          "id": "ch10-math-010",
+          "id": "ch10-math-014",
           "kind": "math",
           "sha256": "ceb42c170bb8ace24a066813ed6ffbe755d429adcee2f0a07ec4888c1af964d2"
         },
         {
-          "id": "ch10-math-011",
+          "id": "ch10-math-015",
           "kind": "math",
           "sha256": "a7149d7c45a9f83081659c02fb0aa009db24dfcbd4903d6e9451641cc943f72d"
         }
@@ -1093,7 +1128,7 @@
     {
       "id": "ch11",
       "path": "book/11-dpo/README.md",
-      "body_sha256": "507820c9a5a7fdf68ba7d199777ed3178728aef3615faa07b19929a546f96c06",
+      "body_sha256": "67555017921563f88fb18b5d9c11b009878c1cba88455c6f6acaa06829bf5b0e",
       "items": [
         {
           "id": "ch11-diagram-001",
@@ -1155,7 +1190,7 @@
     {
       "id": "ch12",
       "path": "book/12-ppo-grpo/README.md",
-      "body_sha256": "db6ef562fbf71db39a4294f8a69d9e7562f52562bd478b4c418bc28930106405",
+      "body_sha256": "fc45458e308ecf4409b08b4d20f1bc7a690e3f1349de03dddb3bfb2d0e59a18b",
       "items": [
         {
           "id": "ch12-diagram-001",
@@ -1332,7 +1367,7 @@
     {
       "id": "ch13",
       "path": "book/13-agent/README.md",
-      "body_sha256": "0a3f1e0ba6c1eab2ae2d5b53a5056af79924b29d00c25fa97aa3d8c5b81674c9",
+      "body_sha256": "adfb3e8ef83c6fde19ed1ca08184287e218d5b22098c4757a565e44683de9d9b",
       "items": [
         {
           "id": "ch13-diagram-001",
@@ -1391,7 +1426,7 @@
     {
       "id": "ch15",
       "path": "book/15-vlm-training/README.md",
-      "body_sha256": "bd18f7f9be1747776c2d69f13ac6cc5c6fc2b3fd73f381eb71752b1305a7fd91",
+      "body_sha256": "db3228031de4b1151a0b8583a13561abbd11c0a5fab14ec153b339f6ffb49c06",
       "items": [
         {
           "id": "ch15-diagram-001",
@@ -1614,7 +1649,7 @@
     {
       "id": "ch19",
       "path": "book/19-omni-training/README.md",
-      "body_sha256": "9003507e202ffc57ea342055356420d8476e426ca0e6b50900c9c590a48eca1e",
+      "body_sha256": "1f4ae5facf7577fef80ed293b48ddabbdec7db67812d0c0729668eca25ad7340",
       "items": [
         {
           "id": "ch19-diagram-001",
@@ -1668,7 +1703,7 @@
     {
       "id": "glossary",
       "path": "glossary/terms.md",
-      "body_sha256": "1bc5772205b4c92052f64883a77ab5620a9b93feb93c8bcffea9179ec58f0509",
+      "body_sha256": "16c4cd6fa5edfaaa44e5e31a0344c0370d556f1b7fd1b715667feda9803ad051",
       "items": []
     },
     {
@@ -1696,13 +1731,13 @@
     {
       "id": "appendix-reproduction",
       "path": "book/appendices/reproduction.md",
-      "body_sha256": "f64cccd65638ce7315956b80be4713bda5b42b34b7e31babc701ca488a398b09",
+      "body_sha256": "a2be4e8956d96676c86a9106a4ba6d3aeb58f441f703674b4c63a017ba506a1c",
       "items": []
     },
     {
       "id": "appendix-source",
       "path": "book/appendices/source-index.md",
-      "body_sha256": "72e840a8c569400b625abbee57836b6bbafcc88c222911bd2289dd0b20daf2ce",
+      "body_sha256": "c8af2f884ed20e19fea1458ed262f88913e468cbe172c955f5bd67e3e2d8f82e",
       "items": []
     },
     {
@@ -1715,99 +1750,105 @@
   "source_files": [
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "dataset/lm_dataset.py",
       "sha256": "7e6eb82f760d2e7db3cfbc60a74bed9a179b7d8667fd8b49e4a3c010391707ab"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "eval_llm.py",
-      "sha256": "af0f0c72b9e06ceb9662a5ad4fb320efb73116eb8c2ca33fdad8b40208e15b82"
+      "sha256": "4d3f962f4ca86b4f3bf4dcfcc437d7ced88b928ba9402960b54e8c98a472bceb"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "model/model_lora.py",
-      "sha256": "dcb5196e968be99a4059416f165014bd4cb2bffbf33c74ed445266a1a689c5a5"
+      "sha256": "1baf3976e3ed5f0012c10fa8e799078a8848fcb85a4aea1f56e5b81174e72f8a"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "model/model_minimind.py",
-      "sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f"
+      "sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "model/tokenizer_config.json",
       "sha256": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
+      "path": "scripts/convert_model.py",
+      "sha256": "6c5ebecf82fdcce2fe709a034398468edffa2042ac52f7712b66a692db275129"
+    },
+    {
+      "repository": "minimind",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "trainer/rollout_engine.py",
       "sha256": "04ccde11243c17e992f1d7b1fc11483e437b20a1404099c3ccd9cff5850a8502"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "trainer/train_agent.py",
-      "sha256": "676e6c392636cc2a84ffc092a0246849497353b700bbc929beb9e534aad1438a"
+      "sha256": "23bc5924283726caadda46a8c0ceab3b119697d73147109a2285ada1386be4e0"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "trainer/train_distillation.py",
-      "sha256": "3f41c9c5caf90e90e04bc104b196cef5bceda981510e78b1beecc33b216b23a7"
+      "sha256": "963da49c55ea6ae3c48f7cd04e4f9356aecb42b98084ef1ebe221f17b3df6a30"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "trainer/train_dpo.py",
-      "sha256": "a25c707baf672fff28d8a2776a0c3b621fe4a4bff1ad26eea340f204546d9286"
+      "sha256": "afafeba9e45386b4098ffb61c5c512b2bc7aba95455d910db9aef63d2b3c8091"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "trainer/train_full_sft.py",
-      "sha256": "e4259c38677ea7b710aab60cd1ef75d3429499414aa76b8188154b8d0404accd"
+      "sha256": "ac90511c6477a85f61515bfb9fe2d25dbc08c629c1b5c5640ae0c657dabfc598"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "trainer/train_grpo.py",
-      "sha256": "449d070bc1e1fc43aeb5554fb132bc26a201458e5cbb563c918f85cc74f68406"
+      "sha256": "44da7c0943227c647d0276dee2ff3d326f75cff29b4d4babdbe20eecb086b11f"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "trainer/train_lora.py",
-      "sha256": "1a0339e4f5f5bae06baacd0ebec78882b28febdfbfe0f45ef3d57a1fe5cf05d0"
+      "sha256": "e217d3274eb33f6980fde455497c6a05390602dcdfc034685a317de7a4221828"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "trainer/train_ppo.py",
-      "sha256": "813583b7d9cead9b303d467858011a5b4d8e2ef5e4ae141c1268d65cb801e19e"
+      "sha256": "2ad828fbb6ee127232af9e98eeb2b76fd8d4b83c7b95868c55b9f23cb7726bb4"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "trainer/train_pretrain.py",
-      "sha256": "103e4fdbe60e2adf6905fab899e8acba35128c0cec2de9f46831ebf98e288a9c"
+      "sha256": "7c823d79cf3c728913715cf727fd458c3b8878fa3c9a1567dc3403f872edc3aa"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "trainer/train_tokenizer.py",
       "sha256": "0d6d6dcb21a066b7cc579d2be557fa8f266f3d6e6db0f665e0cc12ce8b6f0068"
     },
     {
       "repository": "minimind",
-      "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+      "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
       "path": "trainer/trainer_utils.py",
-      "sha256": "a994037fb4f3cb0ad8a86ebdcbe2620045d1ca128a4c7733cb90a26aa9c2942d"
+      "sha256": "d3793493e34c2d132b6b07185d3e692f1cdd28932880ddc31dea83d686150ca1"
     },
     {
       "repository": "minimind-o",
@@ -1894,6 +1935,6 @@
       "sha256": "c8c3c1da9dec56deba447f59a84388106e14194a1b058a0817cd7204549a1ff2"
     }
   ],
-  "math_descriptions_sha256": "c67fd374c91998ae43640b410a0cbff796d75555fb9e99d006912eb423693326",
+  "math_descriptions_sha256": "dccfeadf8e92430cb2ca43463036a52fb7ae92b749858e3b66f2399868e4a9c5",
   "limits": "Records the explicitly completed review and detects later changes; does not prove semantic correctness."
 }

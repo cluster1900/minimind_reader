@@ -31,3 +31,14 @@ RoPE 在本实验被设为恒等旋转以隔离机制；未测试 GPU 内核速�
 - fp16 下 `1000` 向量的 QK 乘积溢出为 inf，之后 `.float()` 不能恢复；先转 fp32 再相乘得到 `8e6`。`q_norm`/`k_norm` 权重取 1000 时，真实 `Attention.forward` 输出非有限。
 
 未修改上游；未执行 GPU 内核或正式模型质量评估。
+
+## 2026-12-25 按当前基线重验
+
+日期：2026-12-25。minimind commit `6c774d858ac7069e89c45c9968420438df8d0bb8`，工作区干净。
+命令：项目根目录运行 `.venv/bin/python experiments/ch04_attention.py`。
+环境：Python 3.12，torch 2.6.0，设备 CPU。
+结构化输出见 [ch04-results.json](ch04-results.json)。
+
+- 布尔 padding mask 与 0/1 浮点 mask 得到相同输出。
+
+未修改上游；未执行 GPU 训练或默认发布权重评测。

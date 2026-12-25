@@ -3,7 +3,7 @@ import hashlib,json,os,random,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=Path(os.environ.get('MINIMIND_SOURCE_ROOT',ROOT.parent/'minimind_resources'))/'minimind'
-COMMIT='233d00fa068ec2b8c0d4f07b703934d6391a5a73'
+COMMIT='6c774d858ac7069e89c45c9968420438df8d0bb8'
 os.environ['HF_DATASETS_CACHE']=str(ROOT/'build/hf-datasets')
 os.environ['HF_HUB_OFFLINE']='1'
 def main():

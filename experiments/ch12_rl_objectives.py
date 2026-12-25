@@ -4,7 +4,7 @@ This isolates objective arithmetic; it does not run a reward model or a full RL 
 """
 import _support
 from _support import source,record
-_support.REVISIONS={**_support.REVISIONS,'minimind':'233d00fa068ec2b8c0d4f07b703934d6391a5a73'}
+_support.REVISIONS={**_support.REVISIONS,'minimind':'6c774d858ac7069e89c45c9968420438df8d0bb8'}
 import ast,json,os,socket,subprocess,sys,textwrap,types
 from pathlib import Path
 import torch

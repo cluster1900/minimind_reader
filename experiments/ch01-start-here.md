@@ -30,3 +30,12 @@
 随机小模型 logits 形状 `[2,4,32]`，loss 约 3.571819，参数 19648。
 
 未修改上游；这是当前 CPU 的张量、Linear、标量反向与随机权重最小前向检查，不验证语言能力。
+
+## 2026-12-25 按当前基线重验
+
+日期：2026-12-25。minimind commit `6c774d858ac7069e89c45c9968420438df8d0bb8`，工作区干净。
+命令：项目根目录运行 `.venv/bin/python experiments/ch01_start_here.py`。
+环境：Python 3.12，torch 2.6.0，设备 CPU。
+结构化输出见 [ch01-results.json](ch01-results.json)。
+
+未修改上游；未执行 GPU 训练或默认发布权重评测。

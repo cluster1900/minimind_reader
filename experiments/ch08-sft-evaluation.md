@@ -32,3 +32,12 @@
 - `eval_llm.init_model`：`load_from` 末段恰为 `model`（含 `../model`、`model/`）走原生权重；含 `model` 子串但末段不是 `model` 的 `foo_model_bar` 等路径走 transformers。
 
 未修改上游；未执行 CUDA 或发布权重评估。
+
+## 2026-12-25 按当前基线重验
+
+日期：2026-12-25。minimind commit `6c774d858ac7069e89c45c9968420438df8d0bb8`，工作区干净。
+命令：项目根目录运行 `.venv/bin/python experiments/ch08_sft_evaluation.py`。
+环境：Python 3.12，torch 2.6.0，设备 CPU。
+结构化输出见 [ch08-results.json](ch08-results.json)。
+
+未修改上游；未执行 GPU 训练或默认发布权重评测。

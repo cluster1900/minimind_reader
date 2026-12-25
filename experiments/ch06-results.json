@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "source_commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+  "source_commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
   "device": "cpu",
   "seed": 42,
   "pretrain_ids": [
@@ -41,7 +41,7 @@
   "empty_target_loss": "nan",
   "files": {
     "dataset/lm_dataset.py": "7e6eb82f760d2e7db3cfbc60a74bed9a179b7d8667fd8b49e4a3c010391707ab",
-    "model/model_minimind.py": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f"
+    "model/model_minimind.py": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53"
   },
-  "script_sha256": "3e32f61351848d21c125b0402a33d3a7913017e44bfc23ff020f7fccaf7a326a"
+  "script_sha256": "db5c4508d77c2a0c6c052d3c87a9d8099e5c6df394445acc536d11e9d3cb6c35"
 }

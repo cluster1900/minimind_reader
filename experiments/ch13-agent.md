@@ -2,9 +2,9 @@
 
 命令：`.venv/bin/python experiments/ch13_agent.py`。完整输出与源码哈希见 [结果](ch13-results.json)。
 生成后端按脚本提供两轮文本，实际运行原 rollout_single、模板、解析、工具执行与奖励。
-记录 70 个 response 区域 token，其中 39 个生成、31 个观察；token 重建完全一致，观察 mask/log-prob 占位正确。
+当前基线下两轮轨迹为 71 个 response token，其中 39 个生成、32 个观察；EOS 保留但策略 mask 为 0。
 正常完成奖励为 3，轮数上限时仍执行最后工具并标 unfinished，奖励更低。
-非法 JSON 忽略、未知工具 None，以及 gt `3` 匹配“答案是13”的宽松子串反例均已验证。
+非法 JSON 被忽略；未知工具和无效参数返回错误字典；数字 gt `3` 不再匹配“答案是13”。
 它验证交互控制流，不证明一个学习策略具备这些行为。
 
 ## 2026-10-08 复核
@@ -30,3 +30,14 @@
 - 正常完成奖励为 3.0；`max_turns=1` 仍写入工具观察，unfinished 奖励约 -0.0333。
 
 未修改上游；生成仍是脚本化后端，不证明学习策略已获得相同成功率。
+
+## 2026-12-25 按当前基线重验
+
+日期：2026-12-25。minimind commit `6c774d858ac7069e89c45c9968420438df8d0bb8`，工作区干净。
+命令：项目根目录运行 `.venv/bin/python experiments/ch13_agent.py`。
+环境：Python 3.12，torch 2.6.0，设备 CPU。
+结构化输出见 [ch13-results.json](ch13-results.json)。
+
+- `rollout_single` 改为 `open_thinking`。未知工具和无效参数返回 error 字典。数字 gt `3` 不再匹配“答案是13”。
+
+未修改上游；未执行 GPU 训练或默认发布权重评测。

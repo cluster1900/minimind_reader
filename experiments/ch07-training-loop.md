@@ -39,3 +39,14 @@ get_lr 的端点与 SkipBatchSampler 的尾组/跳过行为也已检查。
 - `lm_checkpoint`：resume 字典的 model 为 float32（`1e-8` 得以保留），推理 `*.pth` 为 float16（该值下溢为 0）。
 
 未修改上游；未执行 CUDA、NCCL 或真实语言模型训练。
+
+## 2026-12-25 按当前基线重验
+
+日期：2026-12-25。minimind commit `6c774d858ac7069e89c45c9968420438df8d0bb8`，工作区干净。
+命令：项目根目录运行 `.venv/bin/python experiments/ch07_training_loop.py`。
+环境：Python 3.12，torch 2.6.0，设备 CPU。
+结构化输出见 [ch07-results.json](ch07-results.json)。
+
+- `lm_checkpoint` 不再写推理 `*.pth`；训练循环仍写出 FP16 权重。默认 `warmup_ratio=0` 与旧余弦端点一致。
+
+未修改上游；未执行 GPU 训练或默认发布权重评测。

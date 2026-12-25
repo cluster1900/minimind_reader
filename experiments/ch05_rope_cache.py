@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=Path(os.environ.get('MINIMIND_SOURCE_ROOT',ROOT.parent/'minimind_resources'))/'minimind'
-COMMIT='233d00fa068ec2b8c0d4f07b703934d6391a5a73'
+COMMIT='6c774d858ac7069e89c45c9968420438df8d0bb8'
 
 def main():
     import torch
@@ -36,6 +36,13 @@ def main():
     a=model.generate(ids[:,:4],use_cache=True,return_kv=True,**opts)
     b=model.generate(ids[:,:4],use_cache=False,**opts)
     assert torch.equal(a['generated_ids'],b)
+    greedy_other_temp=model.generate(ids[:,:4],use_cache=True,**{**opts,'temperature':0.2})
+    assert torch.equal(greedy_other_temp,a['generated_ids'])
+    try:
+        model.generate(ids[:,:4],max_new_tokens=1,do_sample=True,temperature=0.,eos_token_id=None)
+        raise AssertionError('sampling temperature 0 should raise')
+    except ValueError as exc:
+        assert 'temperature' in str(exc).lower()
     assert a['past_kv'][0][0].shape[1]==a['generated_ids'].shape[1]-1
     resumed=model.generate(a['generated_ids'],past_key_values=a['past_kv'],use_cache=True,**opts)
     uninterrupted=model.generate(ids[:,:4],use_cache=True,**{**opts,'max_new_tokens':6})
