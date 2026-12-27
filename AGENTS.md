@@ -280,7 +280,7 @@ view/reshape、广播、是否复制、是否可能不连续；不把 `expand` �
 1. 文本 Pretrain/SFT 数据集提供未 shift 的标签，模型 `forward` 内 shift；DPO 和 Omni 要分别追踪，不能全书套用同一种位置。
 2. `use_moe=False` 是文本默认值；Dense FFN 和 MoE 是替代分支。
 3. `Attention.flash` 表示尝试使用 SDPA 的条件之一，不等于已执行 FlashAttention 内核。
-4. 本地 LoRA 无显式 `alpha/r` 缩放，且按输入输出维相等选择 Linear；合并导出涉及 FP16 舍入。
+4. 本地 LoRA 默认 `lora_alpha=rank`，因此默认缩放为 1；仍按输入输出维相等选择 Linear。合并时先在 FP32 累加增量，再转 FP16。
 5. MiniMind-V 预训练默认 `freeze_llm=2`，SFT 默认 `1`，视觉编码器仍冻结。
 6. Omni 的 `bridge_layer=3` 是零基索引，即默认第 4 个 block 后；最优层位需要消融证据。
 7. Omni 八路码本预测必须同时解释 delay pattern；不能等同于一次生成八个连续文本 token。

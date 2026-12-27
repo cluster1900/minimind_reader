@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=Path(os.environ.get('MINIMIND_SOURCE_ROOT',ROOT.parent/'minimind_resources'))/'minimind'
-COMMIT='233d00fa068ec2b8c0d4f07b703934d6391a5a73'
+COMMIT='6c774d858ac7069e89c45c9968420438df8d0bb8'
 
 
 def main():
@@ -49,6 +49,9 @@ def main():
     changed=x.clone();changed[:,1,:]+=torch.randn(1,32)*20
     masked,_=manual(changed,pos,attention_mask=mask)
     torch.testing.assert_close(base[:,[0,2,3]],masked[:,[0,2,3]],atol=2e-6,rtol=2e-5)
+    bool_mask=mask.to(torch.bool)
+    bool_base,_=manual(x,pos,attention_mask=bool_mask)
+    torch.testing.assert_close(base,bool_base,atol=2e-6,rtol=2e-5)
     with patch('torch.nn.functional.scaled_dot_product_attention',wraps=real_sdpa) as call:
         fast(x,pos,attention_mask=mask)
         assert call.call_count==0

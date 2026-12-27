@@ -1,18 +1,18 @@
 {
   "status": "passed",
-  "source_commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+  "source_commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
   "source_repository": "minimind",
   "files": {
-    "trainer/train_ppo.py": "813583b7d9cead9b303d467858011a5b4d8e2ef5e4ae141c1268d65cb801e19e",
-    "trainer/train_grpo.py": "449d070bc1e1fc43aeb5554fb132bc26a201458e5cbb563c918f85cc74f68406",
+    "trainer/train_ppo.py": "2ad828fbb6ee127232af9e98eeb2b76fd8d4b83c7b95868c55b9f23cb7726bb4",
+    "trainer/train_grpo.py": "44da7c0943227c647d0276dee2ff3d326f75cff29b4d4babdbe20eecb086b11f",
     "trainer/rollout_engine.py": "04ccde11243c17e992f1d7b1fc11483e437b20a1404099c3ccd9cff5850a8502",
-    "model/model_minimind.py": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f"
+    "model/model_minimind.py": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53"
   },
-  "script_sha256": "b6e6519bca85cc0fa5256d375bd951e3e438e00062d19c6c2982703c6e038af2",
-  "support_sha256": "a1799dacca613627180e4f07546da72be330ae249bd7982233e7206a361d9ba3",
-  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
-  "torch": "2.6.0+cpu",
-  "platform": "Linux-6.12.94+-x86_64-with-glibc2.41",
+  "script_sha256": "a0ab5a67928e3093abd68e7871e97ddfc7e0077075a41c5536c1da0aa04ef6e3",
+  "support_sha256": "6b2a183edfb71ca20e63e611f909e7cc391a9ae5ffb09e2dc2e326309d753c11",
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "torch": "2.6.0+cu124",
+  "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
   "device": "cpu",
   "seed": 42,
   "results": {

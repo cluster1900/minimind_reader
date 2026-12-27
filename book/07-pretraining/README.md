@@ -6,11 +6,12 @@ audience: core
 prerequisites: [ch01, ch03, ch06]
 sources:
   - repository: jingyaogong/minimind
-    commit: 233d00fa068ec2b8c0d4f07b703934d6391a5a73
+    commit: 6c774d858ac7069e89c45c9968420438df8d0bb8
     dirty: false
-verified_at: 2026-10-30
+verified_at: 2026-12-25
 validation: {static: passed, cpu: passed, gpu: not_required}
 validation_records:
+  - meta/upstream-impact-2026-12-25.md
   - meta/upstream-impact-2026-10-28.md
   - meta/upstream-impact-2026-10-18.md
   - meta/source-audit-2026-10-08.md
@@ -57,9 +58,9 @@ flowchart TD
 
 源码索引包含 MiniMind 的三个文件：
 
-- [trainer/train_pretrain.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/trainer/train_pretrain.py)：预训练入口与循环。
-- [trainer/train_full_sft.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/trainer/train_full_sft.py)：SFT 入口与循环。
-- [trainer/trainer_utils.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/trainer/trainer_utils.py)：学习率、采样、加载与保存。
+- [trainer/train_pretrain.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/trainer/train_pretrain.py)：预训练入口与循环。
+- [trainer/train_full_sft.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/trainer/train_full_sft.py)：SFT 入口与循环。
+- [trainer/trainer_utils.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/trainer/trainer_utils.py)：学习率、采样、加载与保存。
 
 两个训练器的核心更新顺序相近，但 Dataset、默认学习率、累积步数与初始化权重不同。
 
@@ -132,15 +133,19 @@ AdamW 还维护动量等优化状态，不能只用“参数减去学习率乘�
 
 ## 7.5 学习率跟随哪个 step
 
-`get_lr` 实现：
+`get_lr` 默认 `--warmup_ratio=0`，此时仍是余弦退火：
 
 $$
 \eta(t)=\eta_0\left[0.1+0.45\left(1+\cos\frac{\pi t}{T}\right)\right].
 $$
 
 $\eta_0$ 是传入初始学习率，$T$ 是总步数，$t$ 是传入当前计数。
-代入 0 得到 $\eta_0$，代入 $T$ 得到 $0.1\eta_0$。本函数没有显式 warmup 分支，
-不能因为某些训练方案常用 warmup，就在书里替它补上一段并不存在的流程。
+代入 0 得到 $\eta_0$，代入 $T$ 得到 $0.1\eta_0$。
+
+若把 warmup 比例设为正数，函数先取 $W=\max(1,\lfloor rT\rfloor)$ 步做线性升温：
+$t\le W$ 时 $\eta(t)=\eta_0\cdot t/W$，之后再在剩余步数上走同一条余弦。
+训练循环传入的是从 1 开始的 step，因此第一步不会停在学习率 0。
+默认关闭 warmup，不表示打开后一定更好；它只是多了一个可核对的日程。
 
 循环用 `epoch * iters + step` 调用它，而 step 从 1 开始；并且每个小批都更新学习率，
 不是只在 optimizer step 时推进。梯度累积打开后，要据此解释本次参数更新实际使用了哪一小批设置的学习率。
@@ -156,34 +161,32 @@ $\eta_0$ 是传入初始学习率，$T$ 是总步数，$t$ 是传入当前计数
 
 | 字段 | 恢复什么 | 不能据此推断什么 |
 |---|---|---|
-| model（`*_resume.pth`） | 模型权重的 CPU **FP32** 副本 | 不等于推理用的 `*.pth`；旧版曾把 FP16 写入 resume，续训会静默丢掉小于半个 fp16 ulp 的更新 |
-| 推理权重（同函数写出的 `*.pth`） | 由上述 CPU 副本再 `.half()` 保存 | 加载推理权重不能当作 resume 的 dtype 证据 |
+| model（`*_resume.pth`） | 模型权重的 CPU **FP32** 副本 | 不等于推理用的 `*.pth`；用 FP16 推理文件续训会丢掉小于半个 fp16 ulp 的更新 |
+| 推理权重（训练器另存的 `*.pth`） | 训练循环把当前权重 `.half().cpu()` 写到 `--save_dir` | 加载推理权重不能当作 resume 的 dtype 证据 |
 | optimizer | AdamW 等优化器状态 | 不包含参数 `.grad` 的待累积值 |
 | scaler | 混合精度缩放状态 | 不代替随机数状态 |
 | epoch、step | 数据推进位置 | 不保证任意新 batch 配置下样本完全相同 |
 | world_size、wandb_id | 并行规模、跟踪标识 | 不保证跨规模恢复的数值轨迹相同 |
 
-`lm_checkpoint`（[`trainer/trainer_utils.py`](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/trainer/trainer_utils.py) 约 65 行起）先把 `state_dict` 拷到 CPU 且保持 FP32，作为 `resume_data['model']`；推理文件另存 FP16。先 `.cpu()` 是为避免 GPU 上再留一份副本（与历史 #559 显存问题相关）。允许额外 kwargs，但应以训练器实际传入的字段为准。
+`lm_checkpoint`（[`trainer/trainer_utils.py`](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/trainer/trainer_utils.py)）只写续训字典：先把 `state_dict` 拷到 CPU 且保持 FP32，作为 `resume_data['model']`。推理用的 FP16 `*.pth` 改由训练循环自己保存，不再由这个函数重复写出。允许额外 kwargs，但应以训练器实际传入的字段为准。
 默认调用没有保存完整 Python/NumPy/Torch 随机数快照，也没有保存尚未 step 的梯度。
-恢复可继续训练，与精确延续同一条数值轨迹，是不同层次的承诺。已有的 FP16 resume 文件精度已经丢失：从它续训的那一次仍会舍入，之后新保存的才是 FP32。
+恢复可继续训练，与精确延续同一条数值轨迹，是不同层次的承诺。
 
-## 7.7 对照新旧保存时机
+`init_model` 先把权重加载到 CPU，再把模型移到目标设备，用来降低初始化时的峰值显存。
+CPU 训练仍可直接跑；CUDA 上若设备不原生支持 bfloat16，`resolve_dtype` 会回退到 float16。
 
-旧基线的标量实验设 3 个小批、累积步数 2，记录到第 2 步更新后参数约 0.065，
-第 3 步先保存同一参数，退出循环后才做第二次更新得到约 0.07435。
-这些是 `6fc918be` 的历史实测，不是新基线的运行结果。
+## 7.7 保存发生在更新之后，但仍可能落在累积组内
 
-新基线 `train_pretrain.train_epoch` 与 `train_full_sft.train_epoch` 都将条件改为
-`step % args.accumulation_steps == 0 or step == iters`，并删除循环外 flush。
-因此最后一批的尝试更新、清梯度发生在保存分支之前；原来的“末批保存落后于尾部更新”时序已修复。
+`train_pretrain.train_epoch` 与 `train_full_sft.train_epoch` 在
+`step % args.accumulation_steps == 0 or step == iters` 时先更新再保存。
+因此走完一个 epoch 时，最后一批的剩余梯度会在保存前被提交。
 这要求 `iters` 与最后一个枚举 step 一致，不能把提前中断的数据迭代器当作正常走完一个 epoch。
 
 周期保存仍可能落在累积组内部。例如累积步数 4、保存间隔 3，第 3 步的梯度尚未提交，
-checkpoint 又不包含 `.grad`；末批修复不等于任意断点都可精确恢复。
-若要实现组内精确续训，仍需保存梯度、累积进度以及必要的数据/随机状态，或只在更新边界保存。
+checkpoint 又不包含 `.grad`。若要实现组内精确续训，仍需保存梯度、累积进度以及必要的数据/随机状态，或只在更新边界保存。
 
-实验已按 `233d00fa` 升级并在 torch 2.6.0+cpu 上重跑，覆盖尾组、整组、组内周期保存、`start_step` 与空 loader，
-仍是标量替身控制流检查，而不是 PyTorch 数值或 AMP 正确性测试。
+本章实验用标量替身检查尾组、整组、组内周期保存、`start_step`、空 loader、默认学习率端点和 warmup 分支，
+不是 PyTorch 数值或 AMP 正确性测试。
 
 ## 7.8 采样顺序、路径与实验
 
@@ -199,7 +202,7 @@ DDP 使用 DistributedSampler 并设置 epoch；当前循环也没有用 `no_syn
 
 在当前基线运行 `.venv/bin/python experiments/ch07_training_loop.py`。
 标量模型只隔离循环，不代替真实语言模型；此外实验调用真实 checkpoint 工具，
-验证保存字段、resume 为 FP32、推理 `*.pth` 为 FP16 和优化器动量，再验证学习率端点和 SkipBatchSampler。
+验证保存字段、resume 为 FP32、训练器写出的推理 `*.pth` 为 FP16 和优化器动量，再验证学习率端点、warmup 和 SkipBatchSampler。
 
 1. backward 次数一定等于优化器更新次数吗？
 2. 两个有效目标数不同的小批，各自 mean 后再平均，是否等于全体 token 平均？

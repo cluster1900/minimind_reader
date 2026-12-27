@@ -30,3 +30,14 @@
 - `distillation_loss` 为 `0.157891`，相同分布残差约 `5.96e-8`，列交换后约 `0.184316`，教师无梯度。
 
 未修改上游；不下载教师权重，不声称真实任务微调或压缩效果。
+
+## 2026-12-25 按当前基线重验
+
+日期：2026-12-25。minimind commit `6c774d858ac7069e89c45c9968420438df8d0bb8`，工作区干净。
+命令：项目根目录运行 `.venv/bin/python experiments/ch10_lora_distillation.py`。
+环境：Python 3.12，torch 2.6.0，设备 CPU。
+结构化输出见 [ch10-results.json](ch10-results.json)。
+
+- 默认 LoRA 缩放为 1；`lora_alpha=8`、rank=4 时缩放为 2。空监督蒸馏损失为 0。错 rank 加载仍报 size mismatch。
+
+未修改上游；未执行 GPU 训练或默认发布权重评测。

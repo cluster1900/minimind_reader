@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "source_commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+  "source_commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
   "device": "cpu",
-  "torch": "2.6.0+cpu",
+  "torch": "2.6.0+cu124",
   "control_flow": {
     "train_pretrain": {
       "snapshot": {
@@ -80,9 +80,12 @@
     "world_size"
   ],
   "checkpoint_model_dtype": "torch.float32",
-  "checkpoint_inference_dtype": "torch.float16",
+  "trainer_inference_dtype": "torch.float16",
   "resume_weight": 9.99999993922529e-09,
-  "inference_weight": 0.0,
+  "trainer_inference_weight": 0.0743408203125,
+  "lm_checkpoint_writes_inference_pth": false,
+  "warmup_default_matches_cosine": true,
+  "warmup_ratio_0_2_steps": 2,
   "skip_batches": [
     [
       2,
@@ -93,9 +96,9 @@
     ]
   ],
   "files": {
-    "trainer/train_pretrain.py": "103e4fdbe60e2adf6905fab899e8acba35128c0cec2de9f46831ebf98e288a9c",
-    "trainer/train_full_sft.py": "e4259c38677ea7b710aab60cd1ef75d3429499414aa76b8188154b8d0404accd",
-    "trainer/trainer_utils.py": "a994037fb4f3cb0ad8a86ebdcbe2620045d1ca128a4c7733cb90a26aa9c2942d"
+    "trainer/train_pretrain.py": "7c823d79cf3c728913715cf727fd458c3b8878fa3c9a1567dc3403f872edc3aa",
+    "trainer/train_full_sft.py": "ac90511c6477a85f61515bfb9fe2d25dbc08c629c1b5c5640ae0c657dabfc598",
+    "trainer/trainer_utils.py": "d3793493e34c2d132b6b07185d3e692f1cdd28932880ddc31dea83d686150ca1"
   },
-  "script_sha256": "4a891b10d9d492535df8b8dab1afe6eee32dc67062e00e8aa868f71a5f6ba46a"
+  "script_sha256": "2db545e8519427554053ba7b48b79f1ad0e1fdbb646966b5b348052f7fda3f5d"
 }

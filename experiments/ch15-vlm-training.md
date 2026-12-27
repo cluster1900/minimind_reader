@@ -32,3 +32,12 @@
 - `vlm_checkpoint`：resume 仍为完整 `state_dict`（含 `vision_encoder`，`1e-8` 以 float32 保留）；推理 `*.pth` 排除编码器且为 float16（该值下溢为 0）。这不是 MiniMind/O 的 resume-FP32 修复。
 
 未修改上游；未执行 CUDA 或真实视觉问答评测。
+
+## 2026-12-25 按当前基线重验
+
+日期：2026-12-25。minimind-v commit `041d528e037a8a373c3c8aa7278a3ba3bd26b6dc`，工作区干净。
+命令：项目根目录运行 `.venv/bin/python experiments/ch15_vlm_training.py`。
+环境：Python 3.12，torch 2.6.0，设备 CPU。
+结构化输出见 [ch15-results.json](ch15-results.json)。
+
+未修改上游；未执行 GPU 训练或默认发布权重评测。

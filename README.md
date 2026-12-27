@@ -9,11 +9,12 @@
 最终交付：一套 Markdown 书稿、配套教学代码与实验，以及方便离线传阅的**完整 EPUB3 和 PDF 各一本**。
 核心模型以 PyTorch 实现为学习对象；Transformers、视觉/音频预训练编码器与 codec 的复用边界会明确说明。
 
-> 2026-10-30 CPU 复验：bot-hub #111 将 2026-10-18 标为 stale 的 11 章（02、04、07—13、15、19）在 torch 2.6.0+cpu 上按新基线实跑并改为 verified；bot-hub #116 完成其余 9 章（01、03、05、06、14、16、17、18、20）的 SHA 迁移与 CPU 复验。二十章现均绑定当前基线。电子书按此书稿导出为 v1.1.0。
+> 2026-12-25：MiniMind 文本基线迁到 `6c774d858ac7069e89c45c9968420438df8d0bb8`。MiniMind-V / MiniMind-O 仍为 2026-10-27 的 `041d528e` / `b5d1bc11`。受影响章节已按新源码修订并在 CPU 上重跑实验。已发布电子书仍是 v1.1.0，对应迁移前书稿。
+> 2026-10-30 CPU 复验：bot-hub #111 将 2026-10-18 标为 stale 的 11 章（02、04、07—13、15、19）在 torch 2.6.0+cpu 上按新基线实跑并改为 verified；bot-hub #116 完成其余 9 章（01、03、05、06、14、16、17、18、20）的 SHA 迁移与 CPU 复验。
 > 2026-10-18 迁移评估：已按上游指定提交逐章评估，11 章有针对性修订；完整影响见[20 章影响与复验清单](meta/upstream-impact-2026-10-18.md)。
 > 以下 2026-10-08 状态是迁移前历史记录。
 > 历史书稿（2026-10-08）：已重新逐章对照锁定源码，修正接口、标签、缓存、损失归约及音频状态边界，补充反例实验。范围与验证见 [本次源码复核](meta/source-audit-2026-10-08.md)。
-> 下方电子书下载为 2026-10-30 的 v1.1.0（210 页 PDF），对应二十章全部绑定当前基线后的书稿；2026-09-09 的 v1.0.1（194 页 PDF）见 [Release v1.0.1](https://github.com/cluster1900/minimind_reader/releases/tag/v1.0.1)。
+> 下方电子书下载为 2026-10-30 的 v1.1.0（210 页 PDF），对应 MiniMind `233d00fa` 基线书稿，尚未按 `6c774d85` 重出；2026-09-09 的 v1.0.1（194 页 PDF）见 [Release v1.0.1](https://github.com/cluster1900/minimind_reader/releases/tag/v1.0.1)。
 > 本书验证范围是各章声明的机制、数值与控制流；未声称完成默认权重的 GPU 训练、语音质量或真实设备时延评测。
 
 完整交付：[EPUB](https://github.com/cluster1900/minimind_reader/releases/download/v1.1.0/minimind-source-guide.epub) · [PDF](https://github.com/cluster1900/minimind_reader/releases/download/v1.1.0/minimind-source-guide.pdf) · [Markdown 与教学代码](https://github.com/cluster1900/minimind_reader/archive/refs/tags/v1.1.0.zip)。
@@ -43,7 +44,7 @@ v1.1.0 的出版验收清单为 [meta/final-review.json](meta/final-review.json)
 |---|---|
 | “全部原生 PyTorch、从零实现全模态”承诺过满 | 聚焦核心模型，单独说明预训练编码器和外部库 |
 | 预训练标签在 Dataset 中直接错位 | 当前文本 Pretrain/SFT 在模型 `forward` 内 shift；其他训练器分别核验 |
-| LoRA 公式直接套用 `alpha/r`，合并称为无损 | 本实现无显式该缩放，合并含 FP16 转换；区分通用原理与当前实现 |
+| LoRA 公式直接套用任意 `alpha/r`，合并称为无损 | 当前默认 `alpha=rank`，缩放为 1；合并先在 FP32 累加再转 FP16 |
 | 视觉 SFT 描述为默认全参解冻 | 默认只解冻 LLM 首尾层与 projector，视觉编码器保持冻结 |
 | Bridge 写成第 3 层，并断言中间层最佳 | 默认零基索引 3，即第 4 个 block 后；最佳性需另有证据 |
 | 八路码本预测被说成完全同时生成 | 补上文本/音频时间轴、delay pattern 与停止规则 |
@@ -59,15 +60,15 @@ v1.1.0 的出版验收清单为 [meta/final-review.json](meta/final-review.json)
 
 ### 当前基线
 
-2026-10-30 已完成全书二十章的 CPU 复验：bot-hub #111 覆盖当时受影响的 11 章（02、04、07—13、15、19），bot-hub #116 覆盖其余 9 章（01、03、05、06、14、16、17、18、20）。当前锁定 commit 如下；三个仓库工作区应保持 clean，HEAD 与下列提交一致：
+2026-12-25 将 MiniMind 从 `233d00fa` 迁到下列提交，并重验二十章 CPU 实验。MiniMind-V 与 MiniMind-O 自 2026-10-27 起没有新提交。当前锁定 commit 如下；三个仓库工作区应保持 clean，HEAD 与下列提交一致：
 
 | 项目 | 锁定 commit | 本地目录 |
 |---|---|---|
-| [MiniMind](https://github.com/jingyaogong/minimind/tree/233d00fa068ec2b8c0d4f07b703934d6391a5a73) | `233d00fa068ec2b8c0d4f07b703934d6391a5a73` | `../minimind_resources/minimind` |
+| [MiniMind](https://github.com/jingyaogong/minimind/tree/6c774d858ac7069e89c45c9968420438df8d0bb8) | `6c774d858ac7069e89c45c9968420438df8d0bb8` | `../minimind_resources/minimind` |
 | [MiniMind-V](https://github.com/jingyaogong/minimind-v/tree/041d528e037a8a373c3c8aa7278a3ba3bd26b6dc) | `041d528e037a8a373c3c8aa7278a3ba3bd26b6dc` | `../minimind_resources/minimind-v` |
 | [MiniMind-O](https://github.com/jingyaogong/minimind-o/tree/b5d1bc11ece8de17404cbc034c3e09718d0fecdf) | `b5d1bc11ece8de17404cbc034c3e09718d0fecdf` | `../minimind_resources/minimind-o` |
 
-三个仓库的 `model/model_minimind.py` 可能具有相同 SHA-256，但仍各自独立绑定版本。
+当前 MiniMind 的 `model/model_minimind.py` 已与 MiniMind-V / MiniMind-O 中的同名文件不同；即使以后内容再次接近，引用时仍须写明仓库和 commit。
 未来升级不会自动改变本书基线，也不自动使旧版书稿失效；决定迁移时才记录差异并重验受影响章节。
 
 ### 历史基线
@@ -88,12 +89,12 @@ v1.1.0 的出版验收清单为 [meta/final-review.json](meta/final-review.json)
 | MiniMind-V | `1862b633fc082a723e78dbead9777545f09d960c` | 15 |
 | MiniMind-O | `f900448c608318c53314ebf8a947ab05cd8c038e` | 19 |
 
-完整变更见[2026-10-18 迁移记录](meta/upstream-impact-2026-10-18.md)。随后比较到当前基线提交的记录见[2026-10-28 迁移记录](meta/upstream-impact-2026-10-28.md)；该次候选现已作为当前基线，并由 2026-10-30 的 #111 / #116 CPU 复验覆盖全书。
+完整变更见[2026-10-18 迁移记录](meta/upstream-impact-2026-10-18.md)、[2026-10-28 迁移记录](meta/upstream-impact-2026-10-28.md)和[2026-12-25 迁移记录](meta/upstream-impact-2026-12-25.md)。
 
 ## 全书设计
 
-下表是完整出版范围；二十章均已成稿，并在当前基线上完成 2026-10-30 声明范围内的源码与 CPU 核验（bot-hub #111 覆盖 11 章，#116 覆盖其余 9 章）。
-不能把 2026-10-08 的历史验证整体移植到新版本；本次是在新基线上重新核验。
+下表是完整出版范围；二十章均已成稿，并在当前基线上完成 2026-12-25 声明范围内的源码与 CPU 核验。
+不能把更早基线的历史验证整体移植到新版本；本次是在新基线上重新核验。
 实际进度见 [实施路线图](meta/roadmap.md)。`M`、`V`、`O` 分别指上表三个仓库，
 源码入口为仓库内相对路径，不能省略仓库区分。
 

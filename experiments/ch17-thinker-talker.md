@@ -26,3 +26,12 @@
 - 一层配置 `invalid_single_layer_bridge = -1`：无模态注入时与 Embedding 相同，注入后保留音频特征而不是原始 Embedding。
 
 未修改上游；未加载外部编码器或报告音质。
+
+## 2026-12-25 按当前基线重验
+
+日期：2026-12-25。minimind-o commit `b5d1bc11ece8de17404cbc034c3e09718d0fecdf`，工作区干净。
+命令：项目根目录运行 `.venv/bin/python experiments/ch17_thinker_talker.py`。
+环境：Python 3.12，torch 2.6.0，设备 CPU。
+结构化输出见 [ch17-results.json](ch17-results.json)。
+
+未修改上游；未执行 GPU 训练或默认发布权重评测。

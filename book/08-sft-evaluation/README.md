@@ -6,11 +6,12 @@ audience: core
 prerequisites: [ch02, ch05, ch06, ch07]
 sources:
   - repository: jingyaogong/minimind
-    commit: 233d00fa068ec2b8c0d4f07b703934d6391a5a73
+    commit: 6c774d858ac7069e89c45c9968420438df8d0bb8
     dirty: false
-verified_at: 2026-10-30
+verified_at: 2026-12-25
 validation: {static: passed, cpu: passed, gpu: not_required}
 validation_records:
+  - meta/upstream-impact-2026-12-25.md
   - meta/upstream-impact-2026-10-28.md
   - meta/upstream-impact-2026-10-18.md
   - meta/source-audit-2026-10-08.md
@@ -56,10 +57,10 @@ SFT 默认从预训练权重开始，是因为实际目标是在已有能力基�
 本章的小模型从随机权重训练，仅为了隔离并验证学习闭环。
 
 源码入口是 MiniMind
-[trainer/train_full_sft.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/trainer/train_full_sft.py)。
+[trainer/train_full_sft.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/trainer/train_full_sft.py)。
 `init_model` 创建并加载模型，`SFTDataset` 提供监督标签，AdamW 接收模型参数。
 当前主路径没有 LoRA 的冻结/注入步骤，参数高效微调在第 10 章另讲。
-本次更新把末批剩余梯度的尝试更新移到循环内、保存之前；组内周期保存与精确恢复的限制仍见第 07 章。
+末批剩余梯度在循环内、保存之前提交；组内周期保存与精确恢复的限制仍见第 07 章。
 读取权重时还需核对配置、词表和加载结果；`strict=False` 不能替代形状与语义兼容性检查。
 
 ## 8.2 从一条问答追到参数更新
@@ -148,12 +149,13 @@ NLL 适合追踪目标分布的变化，实际生成能暴露重复、格式和�
 使用贪心可以减少抽样差异，但不能代替质量评估。
 `eval_llm.py` 中的输出示例是观察入口；其 Speed 计时覆盖 generate 调用及相关输出过程，
 不宜直接当成严格的单 token 解码器微基准。
-源码定位：[eval_llm.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/eval_llm.py)
+源码定位：[eval_llm.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/eval_llm.py)
 
-新基线的脚本入口捕获 EOF 与键盘中断后打印换行；LoRA 加载路径补上与 MoE 权重对应的 `_moe` 后缀。
-原生权重与 transformers 权重的分界改为：仅当 `load_from` 规范化后的**目录名**恰好是 `model` 时走 MiniMind 本地加载（`os.path.basename(os.path.normpath(...)) == 'model'`），不再用子串 `'model' in path`。路径里偶然含有 `model` 字样但末段不是该目录名时，会走 `AutoModelForCausalLM.from_pretrained`。
-若使用 LoRA，需传与训练一致的 `--lora_rank`（默认 16）给 `apply_lora`；rank 不一致时形状对不上。
-这些入口修正不改变本章的 NLL/PPL 定义，也不提供新的吞吐或模型质量证据。
+`eval_llm.py` 用 `--save_dir` 与权重文件名拼接路径，绝对目录也可以直接传入。
+仅当 `load_from` 规范化后的**目录名**恰好是 `model` 时走本地 MiniMind 加载；路径里偶然含有 `model` 字样但末段不是该目录名时，会走 `AutoModelForCausalLM.from_pretrained`。
+CPU 推理保持加载时的 dtype，只有 CUDA 才转成 FP16。
+若使用 LoRA，需传与训练一致的 `--lora_rank`（默认 16）；rank 不一致时 `load_lora` 仍会因形状不匹配失败。
+这些入口约定不改变本章的 NLL/PPL 定义，也不提供新的吞吐或模型质量证据。
 
 ## 8.6 思考开关先改变模板，再观察行为
 

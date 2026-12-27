@@ -1,17 +1,17 @@
 {
   "status": "passed",
-  "source_commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+  "source_commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
   "source_repository": "minimind",
   "files": {
-    "trainer/train_agent.py": "676e6c392636cc2a84ffc092a0246849497353b700bbc929beb9e534aad1438a",
+    "trainer/train_agent.py": "23bc5924283726caadda46a8c0ceab3b119697d73147109a2285ada1386be4e0",
     "trainer/rollout_engine.py": "04ccde11243c17e992f1d7b1fc11483e437b20a1404099c3ccd9cff5850a8502",
     "model/tokenizer_config.json": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110"
   },
-  "script_sha256": "d690798c1dc3a93b7f3a2164a2d00af7af64600086277a0fb174f2f08fab9b74",
-  "support_sha256": "a1799dacca613627180e4f07546da72be330ae249bd7982233e7206a361d9ba3",
-  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
-  "torch": "2.6.0+cpu",
-  "platform": "Linux-6.12.94+-x86_64-with-glibc2.41",
+  "script_sha256": "04e1fdd6e7a5731abf1c536bb18d9834d3fa34edac0eba6fca7f5eeed6121a9d",
+  "support_sha256": "6b2a183edfb71ca20e63e611f909e7cc391a9ae5ffb09e2dc2e326309d753c11",
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "torch": "2.6.0+cu124",
+  "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
   "device": "cpu",
   "seed": 42,
   "results": {
@@ -35,8 +35,12 @@
     "logprob_length_mismatch_raises": true,
     "noncontiguous_mask_uses_prefix_sum": true,
     "malformed_json_calls": [],
-    "unknown_tool": null,
+    "unknown_tool": {
+      "error": "未知工具: not_a_tool"
+    },
+    "invalid_args_rejected": true,
     "max_turns_still_executes_tool": true,
-    "numeric_substring_gt_false_positive": true
+    "numeric_gt_requires_extracted_number": true,
+    "numeric_substring_gt_false_positive": false
   }
 }

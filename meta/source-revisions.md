@@ -54,3 +54,9 @@ MiniMind-O `f900448c608318c53314ebf8a947ab05cd8c038e` → `b5d1bc11ece8de17404cb
 `experiments/_support.py` 未改，脚本按 #111 方式单独覆盖提交。二十章现均绑定当前基线。
 `publishing/book.yaml` 版本改为 `1.1.0`、日期 `2026-10-30`，并重新生成字体子集；正式发布仍需逐页人工审读与新的终审记录。
 内容复核记录见 [content-review-2026-10-30.md](content-review-2026-10-30.md)。
+
+## 2026-12-25 MiniMind 基线迁移
+
+MiniMind `233d00fa068ec2b8c0d4f07b703934d6391a5a73` → `6c774d858ac7069e89c45c9968420438df8d0bb8`。
+MiniMind-V / MiniMind-O 仍为 `041d528e` / `b5d1bc11`。逐章影响、删改的旧表述和 CPU 复验见
+[upstream-impact-2026-12-25.md](upstream-impact-2026-12-25.md)。本次不更新电子书正式版号。

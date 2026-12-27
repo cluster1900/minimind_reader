@@ -1,7 +1,7 @@
 """Real LoRA injection/merge and real distillation loss, without teacher weights."""
 import _support
 from _support import source,record,ROOT
-_support.REVISIONS={**_support.REVISIONS,'minimind':'233d00fa068ec2b8c0d4f07b703934d6391a5a73'}
+_support.REVISIONS={**_support.REVISIONS,'minimind':'6c774d858ac7069e89c45c9968420438df8d0bb8'}
 import torch
 def main():
     src,files=source('minimind',['model/model_minimind.py','model/model_lora.py','trainer/train_lora.py',
@@ -9,8 +9,12 @@ def main():
     from model.model_minimind import MiniMindConfig,MiniMindForCausalLM
     from model.model_lora import apply_lora,save_lora,merge_lora,load_lora
     from trainer.train_distillation import distillation_loss
-    assert apply_lora.__defaults__==(16,)
-    for rel in ['trainer/train_lora.py','eval_llm.py','scripts/serve_openai_api.py']:
+    assert apply_lora.__defaults__==(16,None)
+    train_lora=(src/'trainer/train_lora.py').read_text()
+    assert any('--lora_rank' in ln and 'default=16' in ln for ln in train_lora.splitlines())
+    assert any('--lora_alpha' in ln and 'default=None' in ln for ln in train_lora.splitlines())
+    assert 'apply_lora(model, rank=args.lora_rank, lora_alpha=args.lora_alpha)' in train_lora
+    for rel in ['eval_llm.py','scripts/serve_openai_api.py']:
         text=(src/rel).read_text()
         assert any('--lora_rank' in ln and 'default=16' in ln for ln in text.splitlines())
         assert 'apply_lora(model, rank=args.lora_rank)' in text
@@ -20,6 +24,9 @@ def main():
     model=MiniMindForCausalLM(cfg).eval();ids=torch.tensor([[1,4,7,2]])
     before=model(ids).logits.detach();apply_lora(model,rank=4)
     torch.testing.assert_close(before,model(ids).logits)
+    assert all(abs(m.lora.scaling.item()-1.0)<1e-6 for m in model.modules() if hasattr(m,'lora'))
+    scaled=MiniMindForCausalLM(cfg).eval();apply_lora(scaled,rank=4,lora_alpha=8)
+    assert all(abs(m.lora.scaling.item()-2.0)<1e-6 for m in scaled.modules() if hasattr(m,'lora'))
     targets=[name for name,m in model.named_modules() if hasattr(m,'lora')]
     assert targets==[f'model.layers.{i}.self_attn.{p}' for i in range(2) for p in ['q_proj','o_proj']]
     for n,p in model.named_parameters():p.requires_grad_('lora' in n)
@@ -68,12 +75,15 @@ def main():
     torch.testing.assert_close(actual,expected);actual.backward()
     assert s.grad.abs().sum()>0 and t.grad is None
     equal=distillation_loss(t.detach(),t.detach(),temperature=T).item();assert abs(equal)<1e-6
+    empty=distillation_loss(s[:0],t[:0],temperature=T);assert torch.isfinite(empty) and abs(empty.item())<1e-12
     # Shape-compatible vocabulary permutation changes meaning and loss.
     permuted=distillation_loss(t.detach(),t.detach()[:,[1,0,2]],temperature=T).item();assert permuted>1e-3
     record(10,__file__,files,dict(injected=targets,lora_trainable=sum(p.numel() for p in model.parameters() if p.requires_grad),
         square_tied_head_merge_error=square_error,square_tied_embedding_change=square_embedding_error,
         first_a_gradient=a_grad,first_b_gradient=b_grad,merge_max_logit_error=error,
-        apply_lora_default_rank=16,cli_lora_rank_default=16,train_rank=4,eval_default_rank=16,
+        apply_lora_default_rank=16,cli_lora_rank_default=16,cli_lora_alpha_default=None,default_scaling=1.0,
+        alpha8_rank4_scaling=2.0,train_rank=4,eval_default_rank=16,
         matching_rank_load_max_logit_error=match_error,wrong_rank_load='size_mismatch',
+        empty_supervision_loss=empty.item(),
         distillation_loss=actual.item(),equal_distribution_loss=equal,permuted_vocabulary_loss=permuted,teacher_gradient=None))
 if __name__=='__main__':main()

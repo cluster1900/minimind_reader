@@ -6,11 +6,12 @@ audience: core
 prerequisites: [ch01, ch03]
 sources:
   - repository: jingyaogong/minimind
-    commit: 233d00fa068ec2b8c0d4f07b703934d6391a5a73
+    commit: 6c774d858ac7069e89c45c9968420438df8d0bb8
     dirty: false
-verified_at: 2026-10-30
+verified_at: 2026-12-25
 validation: {static: passed, cpu: passed, gpu: not_required}
 validation_records:
+  - meta/upstream-impact-2026-12-25.md
   - meta/upstream-impact-2026-10-18.md
   - meta/source-audit-2026-10-08.md
   - meta/consistency-review.md
@@ -128,7 +129,7 @@ xv = xv.view(bsz, seq_len, self.n_local_kv_heads, self.head_dim)
 阅读时先代入小配置检查元素数，再换成默认配置。默认 768 维、8 个查询头、4 个 KV 头时，
 每头为 96 维；不要把小例子的 8 维写成真实默认值。
 源码锚点：MiniMind
-[model/model_minimind.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/model/model_minimind.py)
+[model/model_minimind.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/model/model_minimind.py)
 的 `Attention.__init__`、`Attention.forward` 与 `repeat_kv`。
 
 ## 4.4 GQA：多个查询头共用一组键和值
@@ -191,7 +192,7 @@ flowchart TD
 if self.is_causal:
     scores[:, :, :, -seq_len:] += torch.full((seq_len, seq_len), float("-inf"), device=scores.device).triu(1)
 if attention_mask is not None:
-    scores += (1.0 - attention_mask.unsqueeze(1).unsqueeze(2)) * -1e9
+    scores += (1.0 - attention_mask.to(scores.dtype).unsqueeze(1).unsqueeze(2)) * -1e9
 ```
 
 因果掩码之所以作用在尾部切片 `scores[:, :, :, -seq_len:]` 上，是因为在带 KV Cache 解码时，
@@ -201,7 +202,8 @@ if attention_mask is not None:
 当逐 token 解码时 $\mathrm{seq\_len}=1$，`(1,1)` 张量的 `triu(1)` 为全零，不会屏蔽任何位置，
 当前 token 可以完整参考所有历史及自身。
 
-`attention_mask` 从 `(B,S_k)` 扩为 `(B,1,1,S_k)`，沿头和查询轴广播。
+`attention_mask` 先转成与分数相同的 dtype，再从 `(B,S_k)` 扩为 `(B,1,1,S_k)`，沿头和查询轴广播。
+布尔 mask 与 0/1 浮点 mask 因此走同一条减法；本章实验核对了这两种写法得到相同输出。
 因此它屏蔽的是作为键的候选位置，不是自动把该位置的所有 query 输出清零。
 训练是否监督某个输出，还由 labels/loss mask 决定，第 06 章会进一步区分。
 

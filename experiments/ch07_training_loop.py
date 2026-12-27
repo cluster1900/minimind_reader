@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=Path(os.environ.get('MINIMIND_SOURCE_ROOT',ROOT.parent/'minimind_resources'))/'minimind'
-COMMIT='233d00fa068ec2b8c0d4f07b703934d6391a5a73'
+COMMIT='6c774d858ac7069e89c45c9968420438df8d0bb8'
 TRACKED=['trainer/train_pretrain.py','trainer/train_full_sft.py','trainer/trainer_utils.py']
 os.environ['HF_DATASETS_CACHE']=str(ROOT/'build/hf-datasets')
 
@@ -19,7 +19,7 @@ def load_trainer(name,stage,scaler):
     m.scaler=scaler;m.autocast_ctx=nullcontext()
     m.lm_config=types.SimpleNamespace(hidden_size=1,use_moe=False)
     m.args=types.SimpleNamespace(device='cpu',epochs=1,learning_rate=.1,accumulation_steps=2,grad_clip=100.,
-        log_interval=100,save_interval=100,save_dir=str(stage),save_weight=name)
+        log_interval=100,save_interval=100,save_dir=str(stage),save_weight=name,warmup_ratio=0.0)
     return m
 
 def reset(m,accumulation_steps,save_interval,save_weight,Scalar,CountingSGD,torch):
@@ -99,7 +99,14 @@ def main():
     results['empty_loader']=dict(updates=0,saves=0,iters=3)
     assert list(SkipBatchSampler(list(range(5)),2,1))==[[2,3],[4]]
     assert abs(get_lr(0,10,.1)-.1)<1e-9 and abs(get_lr(10,10,.1)-.01)<1e-9
-    # Resume dict stays FP32; inference *.pth is a separate FP16 file (043b22a / 233d00fa).
+    # Default warmup_ratio=0 keeps the old cosine; a positive ratio warms up then continues the cosine.
+    assert abs(get_lr(1,10,.1,0.0)-get_lr(1,10,.1))<1e-12
+    warmup_steps=max(1,int(0.2*10))
+    assert abs(get_lr(1,10,.1,0.2)-.1*1/warmup_steps)<1e-12
+    assert abs(get_lr(warmup_steps,10,.1,0.2)-.1)<1e-12
+    cosine_after=get_lr(warmup_steps+1,10,.1,0.2)
+    assert cosine_after<.1
+    # Resume dict stays FP32. Inference *.pth is now written by the trainer, not by lm_checkpoint.
     model=Scalar();optim=torch.optim.AdamW(model.parameters(),lr=.01)
     model(torch.tensor([0.]),torch.tensor([1.])).loss.backward();optim.step();optim.zero_grad()
     tiny=1e-8
@@ -109,18 +116,21 @@ def main():
     ckpt_dir=stage/'checkpoint'
     lm_checkpoint(config,weight='roundtrip',model=model,optimizer=optim,epoch=1,step=2,save_dir=str(ckpt_dir),scaler=m.scaler)
     state=lm_checkpoint(config,weight='roundtrip',save_dir=str(ckpt_dir))
-    infer=torch.load(ckpt_dir/'roundtrip_1.pth',map_location='cpu',weights_only=True)
+    assert not (ckpt_dir/'roundtrip_1.pth').exists()
+    infer_path=stage/'train_pretrain_1.pth'
+    infer=torch.load(infer_path,map_location='cpu',weights_only=True)
     assert state['model']['w'].dtype==torch.float32
     assert infer['w'].dtype==torch.float16
     assert torch.equal(state['model']['w'],kept)
     assert abs(state['model']['w'].item()-tiny)<1e-15
-    assert infer['w'].item()==0.0
     assert set(state)=={'model','optimizer','epoch','step','world_size','wandb_id','scaler'}
     assert 'exp_avg' in next(iter(state['optimizer']['state'].values()))
     report=dict(status='passed',source_commit=COMMIT,device='cpu',torch=torch.__version__,control_flow=results,
         checkpoint_fields=sorted(state),checkpoint_model_dtype=str(state['model']['w'].dtype),
-        checkpoint_inference_dtype=str(infer['w'].dtype),
-        resume_weight=state['model']['w'].item(),inference_weight=infer['w'].item(),
+        trainer_inference_dtype=str(infer['w'].dtype),
+        resume_weight=state['model']['w'].item(),trainer_inference_weight=infer['w'].item(),
+        lm_checkpoint_writes_inference_pth=False,
+        warmup_default_matches_cosine=True,warmup_ratio_0_2_steps=warmup_steps,
         skip_batches=[[2,3],[4]],
         files={p:hashlib.sha256((SOURCE/p).read_bytes()).hexdigest() for p in TRACKED},
         script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())

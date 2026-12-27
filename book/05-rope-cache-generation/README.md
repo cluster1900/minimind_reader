@@ -6,11 +6,12 @@ audience: core
 prerequisites: [ch02, ch04]
 sources:
   - repository: jingyaogong/minimind
-    commit: 233d00fa068ec2b8c0d4f07b703934d6391a5a73
+    commit: 6c774d858ac7069e89c45c9968420438df8d0bb8
     dirty: false
-verified_at: 2026-10-30
+verified_at: 2026-12-25
 validation: {static: passed, cpu: passed, gpu: not_required}
 validation_records:
+  - meta/upstream-impact-2026-12-25.md
   - meta/upstream-impact-2026-10-18.md
   - meta/source-audit-2026-10-08.md
   - meta/consistency-review.md
@@ -86,7 +87,7 @@ def rotate_half(x):
 若把别的项目中“偶数位与奇数位交错”的写法直接换过来，而没有同时处理权重/布局，可能改变计算含义。
 
 源码锚点：MiniMind
-[model/model_minimind.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/model/model_minimind.py)
+[model/model_minimind.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/model/model_minimind.py)
 中的 `precompute_freqs_cis`、`apply_rotary_pos_emb` 及 `MiniMindModel.forward`。
 普通旋转保持范数的结论以标准 cos/sin 缩放为前提；若额外乘 attention factor，还要计算它的尺度影响。
 
@@ -179,16 +180,19 @@ outputs = self.forward(input_ids[:, past_len:], attention_mask, past_key_values,
 prompt 中原本存在 EOS 不等于 finished 一开始就为真。
 上下文还受位置缓存长度等限制，不能单凭一个很大的 max_new_tokens 声称支持可靠长文本。
 
-批量生成还有一条输入约定：代码始终取 `outputs.logits[:, -1, :]`，不会根据
+批量生成还有一条输入约定：代码始终取 `outputs.logits[:, -1]`，不会根据
 `attention_mask` 找每行最后一个有效位置。右侧补齐的短 prompt 因而会从 padding 位置的
 logits 选词。不同长度 prompt 应采用左侧补齐并传入正确 mask，同时检查实际生成行为；
 位置编号仍按整批的列和缓存长度推进，并未根据各行有效 token 数单独生成。
 
 ## 5.6 从 logits 到候选分布
 
-当前代码按以下顺序处理最后位置的分数：温度、重复惩罚、Top-K、Top-P，最后采样或 argmax。
-温度 $T>0$ 作用为 $z_i/T$：较低温度让相对差异更大，较高温度让分布更平缓。
-这不是重新训练模型，也不是把回答质量乘以一个系数。不要用 $T=0$ 表示贪心，本实现仍会先做除法。
+采样时按以下顺序处理最后位置的分数：温度、重复惩罚、Top-K、Top-P，最后抽样。
+温度 $T$ 作用为 $z_i/T$：较低温度让相对差异更大，较高温度让分布更平缓。
+这不是重新训练模型，也不是把回答质量乘以一个系数。
+`do_sample=True` 时温度必须是有限正数，传入 0 会直接报错；不要用 $T=0$ 表示贪心。
+`do_sample=False` 时不再除以温度，也不做 Top-K/Top-P，只保留重复惩罚后取 argmax。
+因此比较贪心结果时，改温度不会改变选出的 token；重复惩罚仍会改分数。
 
 重复惩罚系数 $r$ 对已经出现过的 ID 分别处理正负分数。对常用的 $r>1$：
 
@@ -212,18 +216,17 @@ Top-P 先排序，累积 softmax 概率，保留累计质量达到阈值所需�
 ```python
 sorted_logits, sorted_indices = torch.sort(logits, descending=True)
 mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p
-mask[..., 1:], mask[..., 0] = mask[..., :-1].clone(), 0
-logits[mask.scatter(1, sorted_indices, mask)] = -float('inf')
+logits[mask.scatter(1, sorted_indices, F.pad(mask[..., :-1], (1, 0)))] = -float('inf')
 ```
 
 为什么要右移？如果首项概率就达到了 0.7 且阈值取 0.6，累积和在第 0 项即为 True（即超过阈值）；
 若不右移，连概率最高的第一项也会被掩盖。右移并将首位置 0，保证了刚刚累积跨过阈值的边界项与首项必被保留。
-随后的 `mask.scatter(1, sorted_indices, mask)` 依据排序索引，把排序空间里的掩码写回词表原始维度。
+随后的 `mask.scatter(1, sorted_indices, F.pad(...))` 依据排序索引，把排序空间里的掩码写回词表原始维度。
 例如概率 `[0.4,0.3,0.2,0.1]`、阈值 0.6，会留下前两项，重新归一化为 `[4/7,3/7,0,0]`。
 这是保留累计质量，不是保留概率单独大于 0.6 的项。
 
-`do_sample=True` 从分布抽样，false 则取 argmax。当前 false 分支前面仍会走分数处理，
-因此比较贪心行为时也要固定温度和惩罚配置。
+`do_sample=True` 从分布抽样，false 则取 argmax。贪心分支仍会做重复惩罚，
+但温度和 Top-K/Top-P 只在采样时生效。API 服务把 `temperature>0` 映射为采样，把 0 映射为贪心。
 
 ## 5.7 YaRN：选读的长度缩放配置
 

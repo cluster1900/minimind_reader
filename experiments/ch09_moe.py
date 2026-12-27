@@ -1,7 +1,7 @@
 """Routing invariants and gradient paths of the real MoE implementation."""
 import _support
 from _support import source,record
-_support.REVISIONS={**_support.REVISIONS,'minimind':'233d00fa068ec2b8c0d4f07b703934d6391a5a73'}
+_support.REVISIONS={**_support.REVISIONS,'minimind':'6c774d858ac7069e89c45c9968420438df8d0bb8'}
 import torch
 def main():
     _,files=source('minimind',['model/model_minimind.py'])

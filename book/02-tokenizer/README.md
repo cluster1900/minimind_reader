@@ -6,14 +6,15 @@ audience: core
 prerequisites: [ch01]
 sources:
   - repository: jingyaogong/minimind
-    commit: 233d00fa068ec2b8c0d4f07b703934d6391a5a73
+    commit: 6c774d858ac7069e89c45c9968420438df8d0bb8
     dirty: false
-verified_at: 2026-10-30
+verified_at: 2026-12-25
 validation:
   static: passed
   cpu: passed
   gpu: not_required
 validation_records:
+  - meta/upstream-impact-2026-12-25.md
   - meta/upstream-impact-2026-10-18.md
   - meta/source-audit-2026-10-08.md
   - meta/consistency-review.md
@@ -59,8 +60,8 @@ flowchart TD
 并不表示它们在概念上变成了同一件事。
 
 本章的两个关键源码位置是 MiniMind 的
-[trainer/train_tokenizer.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/trainer/train_tokenizer.py)
-和 [model/tokenizer_config.json](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/model/tokenizer_config.json)。
+[trainer/train_tokenizer.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/trainer/train_tokenizer.py)
+和 [model/tokenizer_config.json](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/model/tokenizer_config.json)。
 前者解释词表怎样训练并导出配置；后者是读取现有 tokenizer 时实际使用的配置和模板。
 训练脚本不等于模型每次聊天时都会重新运行的步骤。
 
@@ -151,6 +152,7 @@ trainer = trainers.BpeTrainer(
 分词器配置用 `bos_token`、`eos_token` 保存边界字符串；加载后，分词器的
 `bos_token_id`、`eos_token_id` 属性分别解析为 1、2，padding 使用 `<|endoftext|>`，ID 为 0。
 模型的 `MiniMindConfig` 则直接保存数值型 `bos_token_id=1`、`eos_token_id=2`；这两份配置应核对一致。
+导出到 Qwen3 兼容配置时，[`scripts/convert_model.py`](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/scripts/convert_model.py) 的 `convert_torch2transformers` 会写入这两个 ID；缺少它们时，下游框架可能改用自己的默认边界。
 普通编码是否自动加入开头和结尾标记，要看 tokenizer 配置和具体调用，而不是仅看有没有 BOS/EOS 定义。
 当前配置的 `add_bos_token` 与 `add_eos_token` 均为 false，数据集或聊天模板会在各自路径中显式组织边界。
 

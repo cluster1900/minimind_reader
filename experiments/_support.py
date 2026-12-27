@@ -2,7 +2,7 @@
 import hashlib,json,os,platform,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-REVISIONS={'minimind':'6fc918beb68a0d8c40452338df6319fe168014ba','minimind-v':'740d467ece78a0b7d2d976fcb424472095d4a688','minimind-o':'ccab6d98520ac5ac5d7583a3fa21a65105137e28'}
+REVISIONS={'minimind':'6c774d858ac7069e89c45c9968420438df8d0bb8','minimind-v':'041d528e037a8a373c3c8aa7278a3ba3bd26b6dc','minimind-o':'b5d1bc11ece8de17404cbc034c3e09718d0fecdf'}
 def source(repo,paths):
     p=Path(os.environ.get('MINIMIND_SOURCE_ROOT',ROOT.parent/'minimind_resources'))/repo
     assert subprocess.check_output(['git','-C',str(p),'rev-parse','HEAD'],text=True).strip()==REVISIONS[repo]

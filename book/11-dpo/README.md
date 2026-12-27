@@ -6,11 +6,12 @@ audience: advanced
 prerequisites: [ch06, ch08]
 sources:
   - repository: jingyaogong/minimind
-    commit: 233d00fa068ec2b8c0d4f07b703934d6391a5a73
+    commit: 6c774d858ac7069e89c45c9968420438df8d0bb8
     dirty: false
-verified_at: 2026-10-30
+verified_at: 2026-12-25
 validation: {static: passed, cpu: passed, gpu: not_required}
 validation_records:
+  - meta/upstream-impact-2026-12-25.md
   - meta/upstream-impact-2026-10-18.md
   - meta/source-audit-2026-10-08.md
   - meta/consistency-review.md
@@ -55,8 +56,8 @@ flowchart TD
 图中的共同上下文是数据要求，不表示当前 Dataset 已经自动验证了所有成对样本。
 
 源码位于 MiniMind 的
-[dataset/lm_dataset.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/dataset/lm_dataset.py)
-与 [trainer/train_dpo.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/trainer/train_dpo.py)。
+[dataset/lm_dataset.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/dataset/lm_dataset.py)
+与 [trainer/train_dpo.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/trainer/train_dpo.py)。
 重点追 `DPODataset.__getitem__`、`logits_to_log_probs`、`dpo_loss` 及 `train_epoch`。
 
 ## 11.2 这条路径由 Dataset 负责 shift
@@ -152,10 +153,10 @@ flowchart TD
 
 ## 11.6 随机模板与空 mask 会让直觉失效
 
-新基线的 `DPODataset.__getitem__` 每对只抽一次 `remove_empty_think = random.random() > 0.2`，
-再显式把同一布尔值传给 chosen 和 rejected 的 `post_processing_chat`。两边不再各自随机决定是否删除空思考段。
-旧基线固定种子 42 时相同回答却得到 5 和 11 个监督目标的记录，是被本次修复针对的历史反例，不能继续当作新版结果。
-这个改动只统一空思考删除决策，不验证两份原始对话确实共享上下文，也不消除不同回答长度或截断带来的监督差异。
+`DPODataset.__getitem__` 每对只抽一次 `remove_empty_think = random.random() > 0.2`，
+再显式把同一布尔值传给 chosen 和 rejected 的 `post_processing_chat`。两边不会各自随机决定是否删除空思考段。
+若两边各自抽样，同一回答可能得到不同的监督目标数；这只说明空思考删除必须成对一致。
+统一删除决策不验证两份原始对话确实共享上下文，也不消除不同回答长度或截断带来的监督差异。
 未传 `remove_empty_think` 的 SFT 调用仍使用原来的随机行为。
 
 还有一个与 SFT 不同的边界：若两边 mask 全为零，序列分数都为零，DPO loss 仍是约 0.6931，

@@ -11,7 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path(os.environ.get('MINIMIND_SOURCE_ROOT', ROOT.parent / 'minimind_resources')) / 'minimind'
-EXPECTED = '233d00fa068ec2b8c0d4f07b703934d6391a5a73'
+EXPECTED = '6c774d858ac7069e89c45c9968420438df8d0bb8'
 
 
 def run():

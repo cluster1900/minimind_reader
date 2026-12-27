@@ -6,11 +6,12 @@ audience: advanced
 prerequisites: [ch05, ch08, ch11]
 sources:
   - repository: jingyaogong/minimind
-    commit: 233d00fa068ec2b8c0d4f07b703934d6391a5a73
+    commit: 6c774d858ac7069e89c45c9968420438df8d0bb8
     dirty: false
-verified_at: 2026-10-30
+verified_at: 2026-12-25
 validation: {static: passed, cpu: passed, gpu: not_required}
 validation_records:
+  - meta/upstream-impact-2026-12-25.md
   - meta/upstream-impact-2026-10-18.md
   - meta/source-audit-2026-10-08.md
   - meta/consistency-review.md
@@ -49,16 +50,16 @@ scope: "PPO/GAE 的角色与目标、GRPO 分组优势、默认 CISPO 分支、r
 旧策略随采样批次而变，参考策略通常在这轮训练中保持固定。
 
 源码索引是 MiniMind 的
-[train_ppo.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/trainer/train_ppo.py)、
-[train_grpo.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/trainer/train_grpo.py)
-以及 [rollout_engine.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/trainer/rollout_engine.py)。
+[train_ppo.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/trainer/train_ppo.py)、
+[train_grpo.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/trainer/train_grpo.py)
+以及 [rollout_engine.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/trainer/rollout_engine.py)。
 以下每次说“当前实现”，都指这些固定版本的代码，不泛指所有同名算法库。
 
 ## 12.2 rollout 先生成，再准备学习材料
 
 `RLAIFDataset` 从对话中移除最后一条示例答案，再用剩余消息构造 prompt；
 因此数据末条需要满足这个约定，不能把最后一个用户问题也意外删掉。
-其实现见 [dataset/lm_dataset.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/dataset/lm_dataset.py)。
+其实现见 [dataset/lm_dataset.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/dataset/lm_dataset.py)。
 
 rollout 可以理解为让策略试做一次：输入 prompt，生成回答，记录 token、文本、log-prob 与长度。
 `RolloutResult` 把这些量打包返回，训练器再计算奖励、优势、mask 和目标。
@@ -80,6 +81,8 @@ flowchart TD
 图省略了优化器和 checkpoint，重点展示数据依赖。
 
 当前奖励包含回答长度、思考段格式、重复惩罚与外部奖励模型分数。
+`rep_penalty` 位于 `trainer_utils`，并把汉字等 CJK 字符按单字切开，避免整句中文被当成一个词。
+PPO 入口把 tokenizer 的截断方向设为左侧，超长文本会丢掉开头、保留末尾。GRPO 则在编码后按 `max_seq_len` 切掉 prompt 前缀，效果同样是留下最近的提问。
 因此 reward 上升不自动等于事实正确率上升；也可能是模型更符合这些形式规则。
 必须分别记录奖励组成与独立任务表现，避免把一种分数当成全部目标。
 
@@ -283,7 +286,7 @@ SGLang 路径从服务响应读取 log-prob，具体概率语义需要绑定服�
 没有进一步检查响应体中的加载结果。这个本地检查不能证明远端已正确采用新参数。
 当前书稿未启动 SGLang 或奖励模型服务，相关接口实验使用受控响应。
 
-PPO 更新现在调用 `actor_model` 与 `critic_model`，GRPO 调用 `model`，不再在训练前向中绕过 DDP 包装。
+PPO 更新调用 `actor_model` 与 `critic_model`，GRPO 调用 `model`，训练前向走 DDP 包装后的模块。
 构造 DDP 时显式设置 `broadcast_buffers=False`；这是当前实现选择，不是任意模型都可关闭 buffer 同步的建议。
 rollout policy 在可选编译与 DDP 包装之后更新一次。GRPO 末批更新也移到保存之前，组内周期保存限制仍在。
 本次用 CPU gloo、单机 world_size=2 核了对 DDP 包装的 log-prob 解包、训练前向与 buffer 不同步；没有运行 NCCL/多 GPU，也没有启动真实 SGLang 服务。

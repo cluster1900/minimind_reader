@@ -29,3 +29,12 @@ decode 不重复编码图片，缓存/全量最后位置误差约 `1.49e-7`。
 - 两段分开的图像标记正确替换；相邻八标记被视为一段，输入长度 10 变为 6。
 
 未修改上游；未执行 CUDA 或真实视觉问答评测。
+
+## 2026-12-25 按当前基线重验
+
+日期：2026-12-25。minimind-v commit `041d528e037a8a373c3c8aa7278a3ba3bd26b6dc`，工作区干净。
+命令：项目根目录运行 `.venv/bin/python experiments/ch14_vision.py`。
+环境：Python 3.12，torch 2.6.0，设备 CPU。
+结构化输出见 [ch14-results.json](ch14-results.json)。
+
+未修改上游；未执行 GPU 训练或默认发布权重评测。

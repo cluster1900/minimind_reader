@@ -6,11 +6,12 @@ audience: advanced
 prerequisites: [ch03, ch07]
 sources:
   - repository: jingyaogong/minimind
-    commit: 233d00fa068ec2b8c0d4f07b703934d6391a5a73
+    commit: 6c774d858ac7069e89c45c9968420438df8d0bb8
     dirty: false
-verified_at: 2026-10-30
+verified_at: 2026-12-25
 validation: {static: passed, cpu: passed, gpu: not_required}
 validation_records:
+  - meta/upstream-impact-2026-12-25.md
   - meta/upstream-impact-2026-10-18.md
   - meta/source-audit-2026-10-08.md
   - meta/consistency-review.md
@@ -61,7 +62,7 @@ flowchart TD
 图不表示各专家已经分布在不同 GPU 上。
 
 源码入口：MiniMind
-[model/model_minimind.py](https://github.com/jingyaogong/minimind/blob/233d00fa068ec2b8c0d4f07b703934d6391a5a73/model/model_minimind.py)
+[model/model_minimind.py](https://github.com/jingyaogong/minimind/blob/6c774d858ac7069e89c45c9968420438df8d0bb8/model/model_minimind.py)
 的 `MOEFeedForward.forward`、`MiniMindBlock.__init__` 与 `MiniMindModel.forward`。
 
 ## 9.2 把批与位置展平，再给专家打分
@@ -145,8 +146,8 @@ $$
 
 ## 9.5 Top-1 的直通梯度与输入分离
 
-旧基线在 K=1 时也做 $p/p$ 归一化，主输出对 gate 分数几乎不敏感。
-新基线单独处理 `norm_topk_prob=True` 且 K=1：再次用 `gate(x_flat.detach())` 算 softmax，
+若 K=1 时仍做 $p/p$ 归一化，主输出会对 gate 分数几乎不敏感。
+当前实现对 `norm_topk_prob=True` 且 K=1 单独处理：再次用 `gate(x_flat.detach())` 算 softmax，
 取最大分数 `top1`，并令 `topk_weight = top1 - top1.detach() + 1.0`。
 
 前向数值仍为 1，但反向保留了 `top1` 对 gate 参数的导数，这叫直通估计（straight-through）。

@@ -33,3 +33,12 @@ ratio=2、优势 ±1 的对照中，GRPO 梯度约 `[0,1]`，CISPO 为 `[-1,1]`�
 - DDP：CPU gloo、`world_size=2`。包装后 log-prob 解包对齐，训练前向走 DDP；`broadcast_buffers=False` 时 rank0 buffer 增量 1.0、rank1 为 0；反向后两卡梯度相等。未走源码里的 `device_ids=[local_rank]` CUDA 路径。
 
 未修改上游；未执行 NCCL、多 GPU、真实 SGLang 或完整 RL 作业。
+
+## 2026-12-25 按当前基线重验
+
+日期：2026-12-25。minimind commit `6c774d858ac7069e89c45c9968420438df8d0bb8`，工作区干净。
+命令：项目根目录运行 `.venv/bin/python experiments/ch12_rl_objectives.py`。
+环境：Python 3.12，torch 2.6.0，设备 CPU。
+结构化输出见 [ch12-results.json](ch12-results.json)。
+
+未修改上游；未执行 GPU 训练或默认发布权重评测。

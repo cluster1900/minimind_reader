@@ -2,7 +2,7 @@
   {
     "chapter_id": "ch03",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "model/model_minimind.py",
     "symbols": [
       "MiniMindConfig",
@@ -18,7 +18,7 @@
   {
     "chapter_id": "ch01",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "model/model_minimind.py",
     "symbols": [
       "MiniMindConfig",
@@ -29,7 +29,7 @@
   {
     "chapter_id": "ch01",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "eval_llm.py",
     "symbols": [
       "init_model",
@@ -39,7 +39,7 @@
   {
     "chapter_id": "ch02",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "trainer/train_tokenizer.py",
     "symbols": [
       "get_texts",
@@ -50,7 +50,7 @@
   {
     "chapter_id": "ch04",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "model/model_minimind.py",
     "symbols": [
       "Attention.__init__",
@@ -61,7 +61,7 @@
   {
     "chapter_id": "ch05",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "model/model_minimind.py",
     "symbols": [
       "precompute_freqs_cis",
@@ -73,7 +73,7 @@
   {
     "chapter_id": "ch06",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "dataset/lm_dataset.py",
     "symbols": [
       "PretrainDataset.__getitem__",
@@ -87,7 +87,7 @@
   {
     "chapter_id": "ch06",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "model/model_minimind.py",
     "symbols": [
       "MiniMindForCausalLM.forward"
@@ -96,7 +96,7 @@
   {
     "chapter_id": "ch07",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "trainer/train_pretrain.py",
     "symbols": [
       "train_epoch"
@@ -105,7 +105,7 @@
   {
     "chapter_id": "ch07",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "trainer/train_full_sft.py",
     "symbols": [
       "train_epoch"
@@ -114,20 +114,21 @@
   {
     "chapter_id": "ch07",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "trainer/trainer_utils.py",
     "symbols": [
       "get_lr",
       "lm_checkpoint",
       "SkipBatchSampler.__iter__",
       "init_model",
-      "init_distributed_mode"
+      "init_distributed_mode",
+      "resolve_dtype"
     ]
   },
   {
     "chapter_id": "ch08",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "trainer/train_full_sft.py",
     "symbols": [
       "train_epoch"
@@ -136,7 +137,7 @@
   {
     "chapter_id": "ch08",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "trainer/trainer_utils.py",
     "symbols": [
       "init_model"
@@ -145,7 +146,7 @@
   {
     "chapter_id": "ch08",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "dataset/lm_dataset.py",
     "symbols": [
       "SFTDataset"
@@ -154,7 +155,7 @@
   {
     "chapter_id": "ch08",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "model/model_minimind.py",
     "symbols": [
       "MiniMindForCausalLM.forward",
@@ -164,7 +165,7 @@
   {
     "chapter_id": "ch08",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "eval_llm.py",
     "symbols": [
       "main"
@@ -173,7 +174,7 @@
   {
     "chapter_id": "ch09",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "model/model_minimind.py",
     "symbols": [
       "MOEFeedForward.forward",
@@ -184,7 +185,7 @@
   {
     "chapter_id": "ch10",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "model/model_lora.py",
     "symbols": [
       "LoRA.forward",
@@ -196,7 +197,7 @@
   {
     "chapter_id": "ch10",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "trainer/train_lora.py",
     "symbols": [
       "train_epoch"
@@ -205,7 +206,7 @@
   {
     "chapter_id": "ch10",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "trainer/train_distillation.py",
     "symbols": [
       "distillation_loss",
@@ -215,7 +216,7 @@
   {
     "chapter_id": "ch11",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "trainer/train_dpo.py",
     "symbols": [
       "logits_to_log_probs",
@@ -226,7 +227,7 @@
   {
     "chapter_id": "ch11",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "dataset/lm_dataset.py",
     "symbols": [
       "DPODataset.__getitem__",
@@ -236,7 +237,7 @@
   {
     "chapter_id": "ch12",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "trainer/train_ppo.py",
     "symbols": [
       "CriticModel.forward",
@@ -246,7 +247,7 @@
   {
     "chapter_id": "ch12",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "trainer/train_grpo.py",
     "symbols": [
       "grpo_train_epoch",
@@ -256,7 +257,7 @@
   {
     "chapter_id": "ch12",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "trainer/rollout_engine.py",
     "symbols": [
       "compute_per_token_logps",
@@ -268,16 +269,25 @@
   {
     "chapter_id": "ch12",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "dataset/lm_dataset.py",
     "symbols": [
       "RLAIFDataset.create_chat_prompt"
     ]
   },
   {
+    "chapter_id": "ch12",
+    "repository": "minimind",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
+    "path": "trainer/trainer_utils.py",
+    "symbols": [
+      "rep_penalty"
+    ]
+  },
+  {
     "chapter_id": "ch13",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "trainer/train_agent.py",
     "symbols": [
       "parse_tool_calls",
@@ -292,7 +302,7 @@
   {
     "chapter_id": "ch13",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "dataset/lm_dataset.py",
     "symbols": [
       "AgentRLDataset.parse_conversations"
@@ -485,10 +495,19 @@
   {
     "chapter_id": "ch02",
     "repository": "minimind",
-    "commit": "233d00fa068ec2b8c0d4f07b703934d6391a5a73",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
     "path": "model/model_minimind.py",
     "symbols": [
       "MiniMindConfig.__init__"
+    ]
+  },
+  {
+    "chapter_id": "ch02",
+    "repository": "minimind",
+    "commit": "6c774d858ac7069e89c45c9968420438df8d0bb8",
+    "path": "scripts/convert_model.py",
+    "symbols": [
+      "convert_torch2transformers"
     ]
   },
   {

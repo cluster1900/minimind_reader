@@ -26,3 +26,12 @@
 - tokenizer 中 `234` 为换行，`201` 不是换行。
 
 未修改上游；随机 codec 不评价音质。
+
+## 2026-12-25 按当前基线重验
+
+日期：2026-12-25。minimind-o commit `b5d1bc11ece8de17404cbc034c3e09718d0fecdf`，工作区干净。
+命令：项目根目录运行 `.venv/bin/python experiments/ch18_audio_codes.py`。
+环境：Python 3.12，torch 2.6.0，设备 CPU。
+结构化输出见 [ch18-results.json](ch18-results.json)。
+
+未修改上游；未执行 GPU 训练或默认发布权重评测。
